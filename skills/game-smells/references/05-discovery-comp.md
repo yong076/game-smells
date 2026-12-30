@@ -1,0 +1,19 @@
+# Category 5: Discovery, Reward & Competition (`#15`, `#16`, `#17`, `#19`)
+
+Mechanics that reward curiosity, personal mastery, and fair anticipation.
+
+## #15 The Surprise Reward — Smell: *Empty or Paywalled Loot*
+- **Core Rule:** Every earned chest gives at least a small floor reward (`0%` empty), rolls a `~5%` jackpot with a `30`-chest pity guarantee, and plays a `1.5–2.0s` anticipation reveal.
+- **Smell Check:** Empty chests breed resentment; selling random jackpots for real cash crosses into gambling rather than fun.
+
+## #16 Race Your Ghost — Smell: *Unreachable World Record*
+- **Core Rule:** Record the player's own personal-best run at `20Hz` (position/rotation or turn-by-turn score), replay as a non-colliding translucent ghost (`~30%` alpha), and show live split delta (`-0.4s ahead`).
+- **Smell Check:** Defaulting to an unreachable world-record ghost discourages 99% of players in the first 3 seconds.
+
+## #17 The Hidden Shortcut — Smell: *Developer-Only Secret*
+- **Core Rule:** Signal one secret route per level with a subtle diegetic tell (cracked wall, coin arc, pattern seam), require skill to execute, and award `10–15%` real time/move savings.
+- **Smell Check:** Completely unhinted invisible walls reward random bumping, not cleverness.
+
+## #19 Tools That Open the World — Smell: *One-Door Rust Key*
+- **Core Rule:** Show at least `3` unreachable spots early. Later grant a versatile movement/gameplay verb (grappling hook, dash, morph ball) useful everywhere, and route the player back past an old lock right away.
+- **Smell Check:** A single-use key that opens one door and disappears adds fetch-quest chores instead of progression joy.

@@ -1,0 +1,1167 @@
+{
+  "meta": {
+    "name": "game-smells",
+    "version": "1.0.0",
+    "tagline": {
+      "en": "Game Design Patterns, Game Smells & AI Implementation Skill",
+      "ko": "게임 디자인 패턴 · 게임 냄새 도감 & AI 코드 감사 스킬"
+    },
+    "attribution": {
+      "author": "Gogna (@gognaa)",
+      "sourceUrl": "https://x.com/gognaa/status/2137959034422776174",
+      "note": {
+        "en": "The 20 core mechanics framework is inspired by @gognaa's 'Game Mechanics That Make Games Fun' series (Dec 2026), expanded with interactive micro-labs, Game Smell anti-patterns, multi-engine recipes, and an automated codebase auditor.",
+        "ko": "20가지 핵심 메카닉 프레임워크는 @gognaa의 'Game Mechanics That Make Games Fun'(2026년 12월) 시리즈에서 영감을 받아, 인터랙티브 실습 랩·게임 냄새(안티패턴) 진단·엔진별 코드 레시피·자동 코드 감사 CLI로 확장했습니다."
+      }
+    },
+    "categories": [
+      {
+        "id": "risk-tension",
+        "en": "Risk, Greed & Tension",
+        "ko": "리스크 · 욕심 · 긴장",
+        "description": {
+          "en": "Mechanics that turn every second into a deliberate wager between safety and glory.",
+          "ko": "안전과 보상 사이에서 플레이어가 스스로 긴장감을 선택하게 만드는 메카닉입니다."
+        }
+      },
+      {
+        "id": "skill-mastery",
+        "en": "Skill, Timing & Mastery",
+        "ko": "조작 · 타이밍 · 숙련",
+        "description": {
+          "en": "Mechanics that reward sharp reading, rhythm, and crisp execution with unmistakable feedback.",
+          "ko": "패턴 읽기, 리듬, 정교한 입력에 확실한 손맛과 보상을 돌려주는 메카닉입니다."
+        }
+      },
+      {
+        "id": "build-systems",
+        "en": "Build Craft & Emergent Systems",
+        "ko": "빌드 · 시너지 · 창발",
+        "description": {
+          "en": "Mechanics where small rules combine into wild builds and unscripted player stories.",
+          "ko": "단순한 규칙들이 맞물려 폭발적인 빌드와 예측 밖의 해법을 만들어내는 메카닉입니다."
+        }
+      },
+      {
+        "id": "pacing-loop",
+        "en": "Pacing, Recovery & Loop Friction",
+        "ko": "흐름 · 역전 · 재도전 루프",
+        "description": {
+          "en": "Mechanics that compress failure into instant momentum and keep every match alive until the finish.",
+          "ko": "실패의 마찰을 1초 미만으로 줄이고, 마지막 순간까지 승부의 희망을 살려두는 메카닉입니다."
+        }
+      },
+      {
+        "id": "discovery-comp",
+        "en": "Discovery, Reward & Competition",
+        "ko": "발견 · 보상 · 경쟁",
+        "description": {
+          "en": "Mechanics that reward curiosity, personal mastery, and anticipation without cheap tricks.",
+          "ko": "호기심과 자기 기록 경신, 기대감을 공정하게 자극해 오래 붙잡아 두는 메카닉입니다."
+        }
+      }
+    ]
+  },
+  "mechanics": [
+    {
+      "id": 1,
+      "slug": "risk-and-reward",
+      "category": "risk-tension",
+      "title": { "en": "Risk and Reward", "ko": "리스크와 보상" },
+      "smellName": { "en": "Dead Safe Route", "ko": "무의미한 안전 경로" },
+      "abstract": {
+        "en": "Make the dangerous choice pay more than the safe one. Players scare themselves, and they enjoy it.",
+        "ko": "위험한 선택지가 안전한 선택지보다 훨씬 큰 보상을 주게 하세요. 플레이어가 스스로 공포를 선택할 때 재미가 생깁니다."
+      },
+      "figureCaption": {
+        "en": "Two ways to the same goal. Nobody is forced to be brave.",
+        "ko": "같은 목표를 향한 두 길. 용기를 강요하지 않기에 선택이 짜릿합니다."
+      },
+      "theory": {
+        "en": "Agency transforms fear into excitement. When both the safe line and the hazard line are visible before commitment, players opt into danger voluntarily and own both the triumph and the crash.",
+        "ko": "강요된 난이도는 스트레스를 주지만, 직접 고른 위험은 쾌감이 됩니다. 진입 전에 안전 경로와 위험 보상을 나란히 보여주면 플레이어가 스스로 위험을 감수하고 결과에도 납득합니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Give a safe option", "detail": "Anyone should be able to finish the slow way." },
+          { "label": "Put the prize next to the danger", "detail": "The reward and the risk belong in the same place." },
+          { "label": "Show both before the choice", "detail": "A risk only counts if the player saw it coming." }
+        ],
+        "ko": [
+          { "label": "안전한 길을 보장하세요", "detail": "누구나 느리더라도 완주할 수 있는 기본 경로가 있어야 합니다." },
+          { "label": "위험 바로 옆에 보상을 두세요", "detail": "가시나 적 근처에 보상을 붙여 위험과 보상을 한 공간에 묶습니다." },
+          { "label": "선택 전에 둘 다 보여주세요", "detail": "미리 보지 못한 함정은 리스크가 아니라 억까입니다." }
+        ]
+      },
+      "keyConstants": ["Safe route: 1x reward", "Risky route: ~3x reward + faster clear", "Pre-commit sightline >= 1.5s"],
+      "seenIn": {
+        "game": "Burnout",
+        "en": "Driving into oncoming traffic fills your boost.",
+        "ko": "역주행으로 마주 오는 차를 스쳐 지나갈수록 부스트 게이지가 빠르게 찹니다."
+      },
+      "commonMistake": {
+        "en": "Paying so much for the risk that the safe route is never worth taking.",
+        "ko": "위험 경로 보상을 지나치게 높여 안전 경로를 고르면 사실상 패배하게 만드는 것."
+      },
+      "aiPrompt": {
+        "en": "Add a risky route beside every safe one. It should be faster and hold about three times the reward. Make the danger visible before the player commits, and ensure the safe route still clears the stage.",
+        "ko": "모든 안전 경로 옆에 위험 경로를 추가해 줘. 위험 경로는 더 빠르고 약 3배의 보상을 주되, 진입 전에 위험 요소가 한눈에 보여야 하며 안전 경로로도 충분히 클리어할 수 있어야 해."
+      },
+      "genres": ["platformer", "racing", "roguelike", "action", "puzzle"],
+      "codeRecipes": {
+        "godot": "enum RouteKind { SAFE, RISKY }\nconst REWARD_MULT := { RouteKind.SAFE: 1, RouteKind.RISKY: 3 }\n\nfunc on_pickup(route: RouteKind, base_coins: int) -> void:\n\tcoins += base_coins * REWARD_MULT[route]",
+        "unity": "public enum RouteKind { Safe = 1, Risky = 3 }\npublic void CollectCoin(RouteKind route, int baseValue) {\n    coins += baseValue * (int)route;\n}",
+        "typescript": "const ROUTE_REWARD = { safe: 1, risky: 3 } as const;\nexport function collect(route: keyof typeof ROUTE_REWARD, base = 1) {\n  return base * ROUTE_REWARD[route];\n}"
+      },
+      "auditRules": {
+        "positive": ["risky|safe_route|reward_mult|oncoming|high_risk|graze"],
+        "smell": ["reward_mult\\s*[:=]\\s*(10|[2-9]\\d)", "forced_route|mandatory_hazard"]
+      }
+    },
+    {
+      "id": 2,
+      "slug": "press-your-luck",
+      "category": "risk-tension",
+      "title": { "en": "Press Your Luck", "ko": "한 번만 더 (욕심 베팅)" },
+      "smellName": { "en": "Auto-Banked Tension", "ko": "자동 정산된 긴장감" },
+      "abstract": {
+        "en": "Let players keep what they have, or bet all of it on one more step.",
+        "ko": "지금까지 번 걸 안전하게 챙길지, 전부 걸고 한 걸음 더 나갈지 선택하게 하세요."
+      },
+      "figureCaption": {
+        "en": "The pot keeps growing, and so does the pain of losing it.",
+        "ko": "판돈이 커질수록 잃었을 때의 통증과 심장 박동이 함께 커집니다."
+      },
+      "theory": {
+        "en": "Escalating unbanked stakes harness loss aversion in reverse: the player manufactures their own climax because stopping is always one button away, yet the next multiplier feels irresistible.",
+        "ko": "손실 회피 심리를 플레이어가 직접 조종하게 만드는 구조입니다. 언제든 멈출 수 있지만 다음 단계의 배수가 지수적으로 커지므로, 멈추는 순간마저 짜릿한 결단이 됩니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Grow the pot", "detail": "Each step should be worth more than the last." },
+          { "label": "Let them bank any time", "detail": "One button, always available." },
+          { "label": "Take everything on a slip", "detail": "The loss has to sting, or there is no bet." }
+        ],
+        "ko": [
+          { "label": "판돈을 가속시키세요", "detail": "다음 단계 보상은 이전 단계보다 확실히 커야 합니다 (10→20→40→80→160)." },
+          { "label": "언제든 정산하게 두세요", "detail": "단일 버튼으로 즉시 안전하게 챙길 수 있어야 합니다." },
+          { "label": "실수하면 전부 잃게 하세요", "detail": "잃을 때 쓰라려야 비로소 진짜 베팅이 됩니다." }
+        ]
+      },
+      "keyConstants": ["Step growth: 2x geometric curve", "Bank action: 1-tap instant", "Bust penalty: 100% of unbanked pot"],
+      "seenIn": {
+        "game": "Tony Hawk's Pro Skater",
+        "en": "Land the combo and it counts. Bail and it is gone.",
+        "ko": "착지에 성공하면 누적 콤보 점수를 전부 얻지만, 넘어지면 한순간에 0점이 됩니다."
+      },
+      "commonMistake": {
+        "en": "Banking automatically. You just removed the decision.",
+        "ko": "단계마다 자동으로 점수를 저장해 주는 것. 그 순간 플레이어의 결단이 사라집니다."
+      },
+      "aiPrompt": {
+        "en": "Add an unbanked score pot that grows exponentially with every consecutive success (10, 20, 40, 80, 160). Let the player bank it manually at any moment with one button. If they fail before banking, wipe the entire unbanked pot.",
+        "ko": "연속 성공할 때마다 기하급수적으로 커지는 미정산 판돈(10→20→40→80→160)을 추가해 줘. 플레이어가 원할 때 버튼 하나로 언제든 안전 정산할 수 있고, 정산 전에 실수하면 미정산 판돈을 전액 잃게 만들어 줘."
+      },
+      "genres": ["roguelike", "puzzle", "arcade", "extraction", "sports"],
+      "codeRecipes": {
+        "godot": "var banked := 0\nvar unbanked := 0\nvar step := 0\n\nfunc push_luck() -> void:\n\tstep += 1\n\tunbanked = 10 * int(pow(2, step - 1))\n\nfunc bank_now() -> void:\n\tbanked += unbanked\n\tunbanked = 0\n\tstep = 0\n\nfunc on_slip() -> void:\n\tunbanked = 0\n\tstep = 0",
+        "unity": "public int Banked { get; private set; }\npublic int Unbanked { get; private set; }\npublic void Push(int step) => Unbanked = 10 * (1 << (step - 1));\npublic void Bank() { Banked += Unbanked; Unbanked = 0; }\npublic void Bust() => Unbanked = 0;",
+        "typescript": "export function pressLuck(state: { banked: number; pot: number; step: number }, action: 'push' | 'bank' | 'slip') {\n  if (action === 'bank') return { banked: state.banked + state.pot, pot: 0, step: 0 };\n  if (action === 'slip') return { banked: state.banked, pot: 0, step: 0 };\n  const nextStep = state.step + 1;\n  return { banked: state.banked, pot: 10 * 2 ** (nextStep - 1), step: nextStep };\n}"
+      },
+      "auditRules": {
+        "positive": ["unbanked|bank_now|cash_out|press_luck|\\bstreak\\b|streak_pot|extract"],
+        "smell": ["auto_bank|auto_save_pot|keep_on_fail"]
+      }
+    },
+    {
+      "id": 3,
+      "slug": "the-combo-meter",
+      "category": "skill-mastery",
+      "title": { "en": "The Combo Meter", "ko": "콤보 미터" },
+      "smellName": { "en": "Single-Button Infinite", "ko": "단타 무한 콤보" },
+      "abstract": {
+        "en": "Reward players for not stopping. A timer runs down, and every hit fills it back up.",
+        "ko": "멈추지 않고 몰아치는 플레이에 보상하세요. 타이머가 줄어들고, 타격할 때마다 다시 채워집니다."
+      },
+      "figureCaption": {
+        "en": "The meter turns single hits into one long streak.",
+        "ko": "짧은 타이머 하나가 개별 타격을 하나의 긴 리듬으로 엮어냅니다."
+      },
+      "theory": {
+        "en": "A decaying timer converts passive play into forward momentum. Escalating scale, colour saturation, and audio pitch create sensory compounding that makes players push deeper into danger just to keep the streak alive.",
+        "ko": "줄어드는 게이지는 플레이어가 숨 돌릴 틈 없이 다음 행동을 찾게 만듭니다. 배수가 올라갈수록 숫자 크기·색상·효과음 피치를 함께 올리면 도파민 루프가 배가됩니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Start a short timer", "detail": "Begin with 2 seconds and tune from there." },
+          { "label": "Refill it on every hit", "detail": "Raise the multiplier at the same time." },
+          { "label": "Make the streak loud", "detail": "Bigger numbers, brighter colours, higher notes." }
+        ],
+        "ko": [
+          { "label": "짧은 타이머로 시작하세요", "detail": "기본 2초에서 출발해 장르 템포에 맞게 조율합니다." },
+          { "label": "타격마다 타이머를 채우세요", "detail": "리필과 동시에 배수(×1→×2→×3→×4)를 올립니다." },
+          { "label": "연쇄를 요란하게 연출하세요", "detail": "더 큰 숫자, 더 선명한 색, 점점 높아지는 음정으로 체감시킵니다." }
+        ]
+      },
+      "keyConstants": ["Decay timer: 2.0s baseline", "Pitch step: +1 semitone per chain", "Stale-move decay after 2 repeats"],
+      "seenIn": {
+        "game": "Devil May Cry",
+        "en": "Your style rank climbs with variety and falls when you get hit.",
+        "ko": "다양한 기술을 섞을수록 스타일 랭크가 오르고, 같은 기술만 쓰거나 피격당하면 떨어집니다."
+      },
+      "commonMistake": {
+        "en": "Letting one repeated move keep the combo alive forever.",
+        "ko": "같은 기술 한 가지만 연타해도 콤보가 무한히 유지되게 방치하는 것."
+      },
+      "aiPrompt": {
+        "en": "Add a combo meter with a 2.0s decay timer. Each hit raises the multiplier, refills the timer, scales UI size/color, and raises hit SFX pitch by +1 semitone (capped). Prevent spamming the exact same move from granting full timer refills.",
+        "ko": "2초 타이머가 줄어드는 콤보 미터를 추가해 줘. 타격마다 배수가 오르고 타이머가 다시 차며, 숫자가 커지고 타격음 피치가 반음씩 올라가야 해. 단, 똑같은 공격만 반복 연타하면 리필량이 줄어들어 무한 꼼수를 막아 줘."
+      },
+      "genres": ["action", "hack-and-slash", "arcade", "rhythm", "puzzle"],
+      "codeRecipes": {
+        "godot": "const COMBO_WINDOW := 2.0\nvar combo := 0\nvar combo_timer := 0.0\nvar last_move := \"\"\n\nfunc register_hit(move_id: String) -> void:\n\tvar repeat := move_id == last_move\n\tlast_move = move_id\n\tcombo += 0 if repeat else 1\n\tcombo_timer = COMBO_WINDOW * (0.45 if repeat else 1.0)\n\tsfx.pitch_scale = 1.0 + minf(combo, 12) * 0.06",
+        "unity": "public void RegisterHit(string moveId) {\n    bool repeated = moveId == lastMove;\n    lastMove = moveId;\n    if (!repeated) combo++;\n    timer = repeated ? Window * 0.45f : Window;\n    audio.pitch = 1f + Mathf.Min(combo, 12) * 0.06f;\n}",
+        "typescript": "export function hitCombo(state: { count: number; lastMove: string; timer: number }, move: string) {\n  const stale = move === state.lastMove;\n  const count = stale ? state.count : state.count + 1;\n  const timer = stale ? 0.9 : 2.0;\n  const pitchHz = 330 * Math.pow(2, Math.min(count, 12) / 12);\n  return { count, lastMove: move, timer, pitchHz };\n}"
+      },
+      "auditRules": {
+        "positive": ["combo_timer|combo_meter|multiplier|chain_count|pitch_scale"],
+        "smell": ["combo\\s*\\+=\\s*1(?!.*(last|prev|stale|variety|decay))"]
+      }
+    },
+    {
+      "id": 4,
+      "slug": "perfect-timing",
+      "category": "skill-mastery",
+      "title": { "en": "Perfect Timing", "ko": "퍼펙트 타이밍" },
+      "smellName": { "en": "Invisible Window", "ko": "보이지 않는 판정" },
+      "abstract": {
+        "en": "Give a much bigger reward for pressing at exactly the right moment.",
+        "ko": "정확한 찰나에 입력했을 때 압도적인 보상을 주세요. 같은 버튼도 깊이가 달라집니다."
+      },
+      "figureCaption": {
+        "en": "The same button, worth three times more inside a small window.",
+        "ko": "똑같은 버튼이지만 100ms 구간 안에 누르면 3배의 위력을 발휘합니다."
+      },
+      "theory": {
+        "en": "Nested skill windows let newcomers succeed with 'Good' timing while giving veterans an endlessly chaseable 80–120ms mastery target—raising the skill ceiling without raising the floor.",
+        "ko": "초보자도 'Good' 판정으로 기본 진행은 할 수 있으면서, 숙련자는 80~120ms의 좁은 'Perfect' 창을 노리게 만들어 진입 장벽 없이 실력 상한선만 높입니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Make normal timing work", "detail": "Beginners still need a good result." },
+          { "label": "Add a small perfect window", "detail": "Try 80 to 120 ms, then playtest." },
+          { "label": "Celebrate it", "detail": "A flash, a sound and a clear bonus." }
+        ],
+        "ko": [
+          { "label": "일반 타이밍도 작동하게 하세요", "detail": "초보자가 Perfect를 놓쳐도 1× 기본 효과는 얻어야 합니다." },
+          { "label": "좁은 퍼펙트 창을 넣으세요", "detail": "80~120ms부터 시작해 플레이테스트로 손맛을 맞춥니다." },
+          { "label": "성공을 확실히 축하하세요", "detail": "짧은 화면 플래시·히트스톱·전용 효과음·3× 배수를 동시에 줍니다." }
+        ]
+      },
+      "keyConstants": ["Perfect window: 80–120 ms", "Good window: 280–360 ms", "Perfect reward: 3x effect + hitstop 50ms"],
+      "seenIn": {
+        "game": "Sekiro",
+        "en": "Deflect just as the blade lands and the enemy loses balance.",
+        "ko": "칼날이 닿는 순간 튕겨내면 체간에 큰 피해를 주고 역공 기회를 엽니다."
+      },
+      "commonMistake": {
+        "en": "Hiding the cue. Players can't time what they can't see or hear.",
+        "ko": "시각·청각 신호를 숨기는 것. 보이지도 들리지도 않는 타이밍은 맞출 수 없습니다."
+      },
+      "aiPrompt": {
+        "en": "Add a 100ms Perfect timing window inside a wider 320ms Good window on the primary action. Always show a clear visual/audio convergence cue before the window. Perfect triggers 3x effect, brief flash/hitstop, and a distinct chime.",
+        "ko": "주력 액션에 320ms 일반(Good, 1×) 판정 안에 100ms 퍼펙트(Perfect, 3×) 구간을 넣어 줘. 판정 직전에 명확한 시각·청각 큐가 수렴해야 하고, 퍼펙트 시 플래시·짧은 히트스톱·전용 효과음이 터져야 해."
+      },
+      "genres": ["action", "rhythm", "rpg", "sports", "fighting"],
+      "codeRecipes": {
+        "godot": "func judge_timing(delta_ms: float) -> String:\n\tvar err := absf(delta_ms)\n\tif err <= 50.0:\n\t\treturn \"PERFECT\" # 100ms total window (+/-50ms), 3x\n\tif err <= 160.0:\n\t\treturn \"GOOD\"    # 1x\n\treturn \"MISS\"",
+        "unity": "public HitGrade Judge(float deltaMs) {\n    float err = Mathf.Abs(deltaMs);\n    if (err <= 50f) return HitGrade.Perfect;\n    if (err <= 160f) return HitGrade.Good;\n    return HitGrade.Miss;\n}",
+        "typescript": "export function judgeTiming(deltaMs: number): { grade: 'perfect' | 'good' | 'miss'; mult: number } {\n  const err = Math.abs(deltaMs);\n  if (err <= 50) return { grade: 'perfect', mult: 3 };\n  if (err <= 160) return { grade: 'good', mult: 1 };\n  return { grade: 'miss', mult: 0 };\n}"
+      },
+      "auditRules": {
+        "positive": ["perfect_window|parry_window|deflect|timing_window|just_frame|hitstop"],
+        "smell": ["perfect_window\\s*[:=]\\s*0\\.0[0-2]|hidden_cue"]
+      }
+    },
+    {
+      "id": 5,
+      "slug": "pick-one-of-three",
+      "category": "build-systems",
+      "title": { "en": "Pick One of Three", "ko": "셋 중 하나 선택" },
+      "smellName": { "en": "Illusion of Choice", "ko": "답정너 선택지" },
+      "abstract": {
+        "en": "Offer three good upgrades and let players take one. Every run becomes their own.",
+        "ko": "매력적인 업그레이드 3개를 제시하고 단 하나만 고르게 하세요. 매 판이 플레이어만의 빌드가 됩니다."
+      },
+      "figureCaption": {
+        "en": "Three upgrades, one choice, no going back.",
+        "ko": "세 갈래 업그레이드 중 하나를 고르면 나머지 둘은 사라집니다."
+      },
+      "theory": {
+        "en": "Three options sit at the cognitive sweet spot: rich enough to create genuine build identity, small enough to evaluate in seconds. Discarding the unchosen two makes the chosen upgrade feel personally authored.",
+        "ko": "3지선다는 인지 부하 없이 개성을 만드는 황금 비율입니다. 4개 이상이면 속도가 처지고, 나머지 2개를 포기하는 대가가 있어야 내가 고른 빌드에 애착이 생깁니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Offer three, keep one", "detail": "More than three slows the game down." },
+          { "label": "Make them change the play", "detail": "Prefer new behaviour over small number bumps." },
+          { "label": "Pause the action", "detail": "Give them a moment to think." }
+        ],
+        "ko": [
+          { "label": "3개를 보여주고 1개만 남기세요", "detail": "4개 이상은 결정 피로로 템포를 끊습니다." },
+          { "label": "플레이 방식을 바꾸게 하세요", "detail": "단순 '+5% 공격력'보다 행동 규칙이 달라지는 선택이 좋습니다." },
+          { "label": "선택 동안 액션을 멈추세요", "detail": "고민할 여유를 주어야 전략적 쾌감이 생깁니다." }
+        ]
+      },
+      "keyConstants": ["Choices shown: exactly 3", "Distinct archetypes per draft: >= 2", "Action state: paused during draft"],
+      "seenIn": {
+        "game": "Slay the Spire",
+        "en": "Most fights end with a choice of three cards.",
+        "ko": "대부분의 전투가 끝나면 카드 3장 중 1장을 고르는 순간으로 이어집니다."
+      },
+      "commonMistake": {
+        "en": "One option that is always the best. Then it isn't a choice.",
+        "ko": "누가 봐도 무조건 골라야 하는 압도적 1티어 선택지를 넣는 것. 그 순간 선택이 사라집니다."
+      },
+      "aiPrompt": {
+        "en": "After each level/wave, pause gameplay and present 3 randomized upgrades from distinct categories (never 3 of the same type). Prefer behavior-changing modifiers over flat stat bumps, let the player keep 1, and discard the other 2.",
+        "ko": "각 스테이지나 웨이브가 끝날 때 게임을 일시 정지하고 서로 다른 유형의 업그레이드 3장을 제시해 줘. 단순 수치 증가보다 플레이 방식이 바뀌는 효과를 우선하고, 1개를 고르면 나머지 2개는 버려지게 구현해 줘."
+      },
+      "genres": ["roguelike", "survivors", "deckbuilder", "strategy", "rpg"],
+      "codeRecipes": {
+        "godot": "func roll_draft(pool: Array) -> Array:\n\tvar chosen := []\n\tvar used_tags := {}\n\tvar shuffled := pool.duplicate()\n\tshuffled.shuffle()\n\tfor item in shuffled:\n\t\tif used_tags.has(item.archetype): continue\n\t\tchosen.append(item)\n\t\tused_tags[item.archetype] = true\n\t\tif chosen.size() == 3: break\n\treturn chosen",
+        "unity": "public List<Upgrade> RollThree(List<Upgrade> pool) => pool\n    .GroupBy(u => u.Archetype)\n    .OrderBy(_ => Random.value)\n    .Take(3)\n    .Select(g => g.ElementAt(Random.Range(0, g.Count())))\n    .ToList();",
+        "typescript": "export function draftThree<T extends { archetype: string }>(pool: T[]): T[] {\n  const byType = new Map<string, T[]>();\n  for (const item of pool) byType.set(item.archetype, [...(byType.get(item.archetype) ?? []), item]);\n  return [...byType.values()].sort(() => Math.random() - 0.5).slice(0, 3)\n    .map(group => group[Math.floor(Math.random() * group.length)]);\n}"
+      },
+      "auditRules": {
+        "positive": ["draft|pick_one|upgrade_choices|card_reward|offer_three"],
+        "smell": ["choices\\.length\\s*>\\s*5|strictly_dominant"]
+      }
+    },
+    {
+      "id": 6,
+      "slug": "synergy",
+      "category": "build-systems",
+      "title": { "en": "Synergy", "ko": "시너지 (곱연산 폭발)" },
+      "smellName": { "en": "Fun-Policed Math", "ko": "재미가 거세된 밸런스" },
+      "abstract": {
+        "en": "Let two weak things become something ridiculous together. Players feel like they broke the game.",
+        "ko": "약한 요소 둘이 만나 말도 안 되는 위력을 내게 하세요. 플레이어가 게임을 깨부순 듯한 천재감을 느낍니다."
+      },
+      "figureCaption": {
+        "en": "Together they do far more than the sum of the parts.",
+        "ko": "기름(10) + 불(15) = 25가 아니라 80이 될 때 비로소 빌드의 재미가 터집니다."
+      },
+      "theory": {
+        "en": "Additive bonuses scale linearly and feel like chores; multiplicative tag interactions create discovery highs where players brag about 'breaking' your game—even though you engineered the tags to collide.",
+        "ko": "단순 합연산은 산수처럼 느껴지지만, 태그 간 곱연산 상호작용은 플레이어가 스스로 미친 조합을 발견해 '게임을 부쉈다'고 자랑하게 만듭니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Give every item a tag", "detail": "Fire, oil, coins, speed." },
+          { "label": "Make items react to tags", "detail": "'Fire does more to anything oily.'" },
+          { "label": "Let a few combos go wild", "detail": "The best stories come from these." }
+        ],
+        "ko": [
+          { "label": "모든 아이템에 태그를 붙이세요", "detail": "불, 기름, 코인, 속도처럼 1~2개의 속성 태그를 달아둡니다." },
+          { "label": "태그끼리 반응하게 하세요", "detail": "'기름 묻은 대상에게 불 피해 3배'처럼 교차 규칙을 만듭니다." },
+          { "label": "몇몇 조합은 미치게 놔두세요", "detail": "입소문과 숏츠 명장면은 '사기 빌드'에서 나옵니다." }
+        ]
+      },
+      "keyConstants": ["Tags per item: 1–2", "Cross-tag reactive items: >= 33%", "Synergy multiplier: 2x–4x vs additive"],
+      "seenIn": {
+        "game": "Balatro",
+        "en": "Some jokers add to your score. Others multiply it.",
+        "ko": "어떤 조커는 점수를 더하고(+Mult), 어떤 조커는 곱해서(×Mult) 천문학적인 숫자를 만듭니다."
+      },
+      "commonMistake": {
+        "en": "Balancing until nothing is ever overpowered.",
+        "ko": "사기 조합이 나올까 봐 전부 평준화해 버리는 것. 그 순간 빌드의 낭만이 죽습니다."
+      },
+      "aiPrompt": {
+        "en": "Give every upgrade/item 1-2 explicit tags (e.g. fire, oil, frost, gold, crit). Ensure at least one third of upgrades react to other tags with multiplicative bonuses (2x-4x) rather than flat additions so players can craft explosive combos.",
+        "ko": "모든 아이템·업그레이드에 1~2개의 태그(불, 기름, 냉기, 코인 등)를 부여하고, 전체의 1/3 이상이 다른 태그와 만났을 때 단순 합연산이 아니라 2~4배 곱연산 시너지를 일으키도록 구현해 줘."
+      },
+      "genres": ["roguelike", "deckbuilder", "rpg", "puzzle", "auto-battler"],
+      "codeRecipes": {
+        "godot": "func compute_damage(base: float, attack_tags: Array, target_tags: Array) -> float:\n\tvar mult := 1.0\n\tif \"fire\" in attack_tags and \"oil\" in target_tags:\n\t\tmult *= 3.2\n\tif \"lightning\" in attack_tags and \"wet\" in target_tags:\n\t\tmult *= 2.5\n\treturn base * mult",
+        "unity": "float Mult(HashSet<string> atk, HashSet<string> target) {\n    float m = 1f;\n    if (atk.Contains(\"fire\") && target.Contains(\"oil\")) m *= 3.2f;\n    if (atk.Contains(\"lightning\") && target.Contains(\"wet\")) m *= 2.5f;\n    return m;\n}",
+        "typescript": "export function evalSynergy(items: Array<{ power: number; tags: string[] }>) {\n  const tags = new Set(items.flatMap(i => i.tags));\n  const sum = items.reduce((acc, i) => acc + i.power, 0);\n  let mult = 1;\n  if (tags.has('oil') && tags.has('fire')) mult *= 3.2;\n  if (tags.has('wind') && tags.has('fire')) mult *= 1.8;\n  return Math.round(sum * mult);\n}"
+      },
+      "auditRules": {
+        "positive": ["synergy|tags.*react|pair_hits|combo_mult|x_mult|tag_bonus"],
+        "smell": ["cap_multiplier\\s*[:=]\\s*1\\.[0-2]"]
+      }
+    },
+    {
+      "id": 7,
+      "slug": "hard-counters",
+      "category": "build-systems",
+      "title": { "en": "Hard Counters", "ko": "상성 순환 (하드 카운터)" },
+      "smellName": { "en": "Pre-Decided Matchup", "ko": "상성 즉사전" },
+      "abstract": {
+        "en": "Make every strong thing weak to something else, so players keep adapting.",
+        "ko": "모든 강한 요소에 명확한 약점을 만들어, 플레이어가 한 가지 해법에 안주하지 못하게 하세요."
+      },
+      "figureCaption": {
+        "en": "No unit wins everywhere. That keeps all three useful.",
+        "ko": "만능 유닛이 없기에 세 유형 모두가 끝까지 쓰임을 유지합니다."
+      },
+      "theory": {
+        "en": "Intransitive loops (A > B > C > A) prevent a degenerate dominant strategy. Mixing two enemy types in one encounter turns raw stats into a live tactical puzzle.",
+        "ko": "가위바위보 순환 구조는 '최강 무기 하나로 끝까지 밀기'를 방지합니다. 특히 상성이 다른 두 유형을 한 전장에 섞어 배치할 때 비로소 전술 퍼즐이 성립합니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Start with three types", "detail": "Each beats one and loses to one." },
+          { "label": "Make the counter obvious", "detail": "Shape and colour should say it instantly." },
+          { "label": "Mix them together", "detail": "One type alone is solved. Two is a puzzle." }
+        ],
+        "ko": [
+          { "label": "3종 순환으로 시작하세요", "detail": "각 유형은 하나에 강하고 하나에 약해야 합니다." },
+          { "label": "시각적으로 즉시 읽히게 하세요", "detail": "실루엣과 색만 보고도 상성을 0.5초 만에 알아봐야 합니다." },
+          { "label": "섞어서 출현시키세요", "detail": "단일 유형은 단순 계산이지만, 두 유형이 섞이면 진짜 퍼즐이 됩니다." }
+        ]
+      },
+      "keyConstants": ["Core triangle: 3 archetypes", "Advantage mult: 1.5x (not 10x)", "Mixed-wave ratio: >= 60% after tutorial"],
+      "seenIn": {
+        "game": "Pokémon",
+        "en": "Water beats Fire, Fire beats Grass, Grass beats Water.",
+        "ko": "물은 불에 강하고, 불은 풀에 강하며, 풀은 물에 강합니다."
+      },
+      "commonMistake": {
+        "en": "Counters so strong that the fight is decided before it starts.",
+        "ko": "상성 배율을 지나치게 크게 잡아 전투가 시작되기도 전에 승패가 확정되는 것."
+      },
+      "aiPrompt": {
+        "en": "Create three visually distinct enemy/obstacle archetypes in a rock-paper-scissors counter loop (1.5x advantage, 0.7x disadvantage—never instant-win). Spawn mixed groups after the intro so no single tool solves every encounter.",
+        "ko": "모양과 색이 뚜렷이 다른 3개 유형이 가위바위보로 맞물리는 상성 루프(유리 1.5배, 불리 0.7배 — 즉사 금지)를 만들고, 초반 이후에는 항상 두 유형 이상을 섞어 배치해 단일 해법을 막아 줘."
+      },
+      "genres": ["strategy", "rpg", "tower-defense", "puzzle", "action"],
+      "codeRecipes": {
+        "godot": "enum Unit { FAST, RANGED, HEAVY }\nfunc counter_mult(atk: Unit, def: Unit) -> float:\n\tif (atk == Unit.FAST and def == Unit.RANGED) or (atk == Unit.RANGED and def == Unit.HEAVY) or (atk == Unit.HEAVY and def == Unit.FAST):\n\t\treturn 1.5\n\tif atk == def: return 1.0\n\treturn 0.7",
+        "unity": "float CounterMult(Unit a, Unit d) =>\n    ((int)a + 1) % 3 == (int)d ? 1.5f : (a == d ? 1.0f : 0.7f);",
+        "typescript": "export type Archetype = 'fast' | 'ranged' | 'heavy';\nconst BEATS: Record<Archetype, Archetype> = { fast: 'ranged', ranged: 'heavy', heavy: 'fast' };\nexport const counterMult = (a: Archetype, b: Archetype) => BEATS[a] === b ? 1.5 : BEATS[b] === a ? 0.7 : 1.0;"
+      },
+      "auditRules": {
+        "positive": ["counter_mult|weakness|resistance|archetype|rock_paper|element_table"],
+        "smell": ["counter_mult\\s*[:=]\\s*([4-9]|\\d{2})|immune_all"]
+      }
+    },
+    {
+      "id": 8,
+      "slug": "one-resource-two-uses",
+      "category": "risk-tension",
+      "title": { "en": "One Resource, Two Uses", "ko": "하나의 자원, 두 가지 쓰임" },
+      "smellName": { "en": "AFK Regen Exploit", "ko": "숨어서 회복하기" },
+      "abstract": {
+        "en": "Make players spend the same resource on two things they badly need.",
+        "ko": "플레이어가 간절히 원하는 두 행동(생존 vs 공격)에 똑같은 자원을 쓰게 만드세요."
+      },
+      "figureCaption": {
+        "en": "One tank feeds both survival and damage.",
+        "ko": "단 하나의 에너지 통이 생존과 화력을 동시에 먹여 살립니다."
+      },
+      "theory": {
+        "en": "Shared scarcity forces constant micro-tradeoffs. When you only refill the shared tank through active engagement—never passive waiting—defensive turtles are forced back into exciting aggression.",
+        "ko": "자원이 두 욕구 사이에서 팽팽히 갈릴 때 매 순간 의미 있는 판단이 생깁니다. 특히 시간 경과 자동 회복 대신 '공격으로만 충전'하게 만들면 구석에 숨는 지루한 플레이가 사라집니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Merge two resources", "detail": "Healing and special attacks work well." },
+          { "label": "Keep it scarce", "detail": "They should rarely afford both." },
+          { "label": "Earn it by playing well", "detail": "Hitting enemies is better than waiting." }
+        ],
+        "ko": [
+          { "label": "두 자원을 하나로 합치세요", "detail": "회복(생존)과 필살기(화력)를 한 게이지로 묶는 조합이 정석입니다." },
+          { "label": "항상 빠듯하게 유지하세요", "detail": "둘 다 동시에 쓰기 어렵게 용량을 설계합니다." },
+          { "label": "적극적인 플레이로만 채우세요", "detail": "시간 경과 회복보다 타격·매치로 채워야 템포가 살아납니다." }
+        ]
+      },
+      "keyConstants": ["Tank capacity: ~1.3x single action cost", "Passive regen: 0 (combat/match refill only)", "Two competing sinks: Survival vs Offense"],
+      "seenIn": {
+        "game": "Hollow Knight",
+        "en": "Soul heals you or casts spells. You earn it by attacking.",
+        "ko": "영혼(Soul)으로 체력을 회복하거나 강력한 주문을 씁니다. 영혼은 오직 적을 때려야 찹니다."
+      },
+      "commonMistake": {
+        "en": "Refilling it for free over time. Players will just hide and wait.",
+        "ko": "시간이 지나면 공짜로 차게 만드는 것. 플레이어가 구석에 숨어 기다리는 지루한 최적화를 하게 됩니다."
+      },
+      "aiPrompt": {
+        "en": "Merge healing and special attacks onto a single scarce energy bar (capacity ~1.3x of one cast so players must choose). Refill energy strictly via active hits/matches—set passive time regeneration to 0.",
+        "ko": "체력 회복(생존)과 특수 공격(화력)이 단 하나의 에너지 게이지를 공유하게 만들어 줘. 둘 다 쓰기엔 빠듯한 용량으로 맞추고, 시간 경과 자동 회복은 0으로 두고 오직 적 타격·능동적 플레이로만 충전되게 구현해 줘."
+      },
+      "genres": ["action", "metroidvania", "rpg", "roguelike", "puzzle"],
+      "codeRecipes": {
+        "godot": "const MAX_SOUL := 100\nconst COST := 65\nvar soul := 0\n\nfunc on_strike() -> void:\n\tsoul = mini(MAX_SOUL, soul + 18)\n\nfunc try_spend(kind: String) -> bool:\n\tif soul < COST: return false\n\tsoul -= COST\n\treturn true # 'heal' or 'spell'",
+        "unity": "public bool SpendSoul(int cost = 65) {\n    if (soul < cost) return false;\n    soul -= cost;\n    return true;\n}\npublic void OnEnemyHit() => soul = Mathf.Min(100, soul + 18);",
+        "typescript": "export function useSoul(soul: number, action: 'hit' | 'heal' | 'spell') {\n  if (action === 'hit') return Math.min(100, soul + 18);\n  return soul >= 65 ? soul - 65 : soul;\n}"
+      },
+      "auditRules": {
+        "positive": ["soul|shared_resource|heal_cost|spell_cost|charge_max"],
+        "smell": ["passive_regen|mana_per_sec|energy_regen_rate|auto_refill"]
+      }
+    },
+    {
+      "id": 9,
+      "slug": "telegraphed-danger",
+      "category": "skill-mastery",
+      "title": { "en": "Telegraphed Danger", "ko": "예고된 위험 (전조 설계)" },
+      "smellName": { "en": "Unreadable Ambush", "ko": "예고 없는 억까" },
+      "abstract": {
+        "en": "Warn players before every attack. When they get hit, they blame themselves and try again.",
+        "ko": "모든 위험 전에 확실한 전조를 보여주세요. 맞아도 게임 탓이 아니라 내 실수로 납득하고 다시 도전합니다."
+      },
+      "figureCaption": {
+        "en": "Wind up, strike, recover. Each part tells the player what to do.",
+        "ko": "예비 동작(0.6초) → 타격(0.1초) → 후딜레이(0.8초)가 행동 지침이 됩니다."
+      },
+      "theory": {
+        "en": "Fairness is the bedrock of 'one more try' retention. The classic 3-beat combat grammar—distinct Wind-up, crisp Strike, punishable Recovery—turns combat into readable conversation rather than reflex roulette.",
+        "ko": "공정함은 재도전의 연료입니다. 전조(준비)→타격→빈틈(후딜)의 3박자가 분명할 때 플레이어는 피격 후에도 '아, 저 모션 보고 피했어야 했는데!'라며 자발적으로 재도전합니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Wind up", "detail": "Show a clear pose for about half a second." },
+          { "label": "Strike fast", "detail": "The attack itself can be quick." },
+          { "label": "Leave an opening", "detail": "The recovery is the player's turn." }
+        ],
+        "ko": [
+          { "label": "예비 동작을 0.5~0.6초 주세요", "detail": "공격 종류마다 고유한 포즈와 경고음을 붙입니다." },
+          { "label": "타격은 빠르고 날카롭게 하세요", "detail": "0.1초 안팎의 짧은 활성 판정으로 쾌적한 회피감을 줍니다." },
+          { "label": "반격할 빈틈(후딜)을 남기세요", "detail": "0.7~0.9초의 회복 구간이 플레이어의 턴입니다." }
+        ]
+      },
+      "keyConstants": ["Wind-up: 0.5–0.6 s", "Active strike: 0.08–0.12 s", "Recovery opening: 0.7–0.9 s"],
+      "seenIn": {
+        "game": "Punch-Out!!",
+        "en": "Every opponent gives away the punch before throwing it.",
+        "ko": "모든 상대가 주먹을 날리기 직전에 특유의 버릇과 표정으로 공격을 예고합니다."
+      },
+      "commonMistake": {
+        "en": "Using the same wind-up for two different attacks too early.",
+        "ko": "초반부터 서로 다른 두 공격에 똑같은 예비 동작을 써서 읽기를 배신하는 것."
+      },
+      "aiPrompt": {
+        "en": "Give every enemy attack or hazard a 3-phase state machine: a distinct 0.6s wind-up (unique silhouette + audio cue), a fast 0.1s active strike, and a 0.8s punishable recovery opening. Never reuse identical wind-ups for opposite dodges early.",
+        "ko": "모든 적 공격·위험 기믹을 3단계 상태 머신으로 구현해 줘: 고유 포즈·경고음이 붙는 0.6초 전조(Wind-up), 0.1초 빠른 타격(Strike), 반격 가능한 0.8초 후딜레이(Recover). 초반엔 서로 다른 공격에 같은 전조를 재사용하지 마."
+      },
+      "genres": ["action", "souls-like", "fighting", "roguelike", "puzzle"],
+      "codeRecipes": {
+        "godot": "enum Phase { IDLE, WINDUP, STRIKE, RECOVER }\nconst DURATIONS := { Phase.WINDUP: 0.6, Phase.STRIKE: 0.1, Phase.RECOVER: 0.8 }",
+        "unity": "public enum AttackPhase { Idle, Windup, Strike, Recover }\nstatic readonly float[] PhaseSec = { 0f, 0.6f, 0.1f, 0.8f };",
+        "typescript": "export const ATTACK_TIMING = { windupMs: 600, strikeMs: 100, recoverMs: 800 } as const;"
+      },
+      "auditRules": {
+        "positive": ["wind_?up|telegraph|anticipate|recover_time|next_wind|warning_pose"],
+        "smell": ["instant_hit|wind_?up\\s*[:=]\\s*0(\\.0)?\\b"]
+      }
+    },
+    {
+      "id": 10,
+      "slug": "the-power-spike",
+      "category": "skill-mastery",
+      "title": { "en": "The Power Spike", "ko": "파워 스파이크 (역전 폭주)" },
+      "smellName": { "en": "Permanent God Mode", "ko": "상시 무적 피로" },
+      "abstract": {
+        "en": "Make players feel weak, then let them be unstoppable for a few seconds.",
+        "ko": "평소엔 압박을 느끼게 하다가, 딱 몇 초 동안 천하무적이 되는 역전 쾌감을 주세요."
+      },
+      "figureCaption": {
+        "en": "The spike feels huge because the rest of the line is low.",
+        "ko": "평소 기준선이 낮고 팽팽하기 때문에 10초의 폭주가 거대하게 느껴집니다."
+      },
+      "theory": {
+        "en": "Contrast creates catharsis. A temporary role reversal—from Hunted to Hunter—releases accumulated pressure in an explosive 8–12 second spike, with a flashing countdown pulling tension right back.",
+        "ko": "쾌감은 대비에서 나옵니다. 쫓기던 처지에서 단숨에 사냥꾼으로 입장이 뒤집히는 10초간의 카타르시스, 그리고 마지막 3초 카운트다운이 다시 긴장감을 당겨줍니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Build pressure first", "detail": "Let enemies chase the player." },
+          { "label": "Flip the roles", "detail": "What hunted them should now run away." },
+          { "label": "End it on a countdown", "detail": "Warn them before it runs out." }
+        ],
+        "ko": [
+          { "label": "먼저 압박을 쌓으세요", "detail": "기본 상태에서는 적이 플레이어를 몰아붙여야 합니다." },
+          { "label": "역할을 완전히 뒤집으세요", "detail": "쫓아오던 적들이 색이 바뀌며 도망치게 만듭니다." },
+          { "label": "종료 예고로 끝맺으세요", "detail": "마지막 3초에 음악·점멸 경고로 다음 긴장을 준비시킵니다." }
+        ]
+      },
+      "keyConstants": ["Spike duration: 8–12 s", "Warning blink: final 3 s", "Uptime ratio: <= 15% of session"],
+      "seenIn": {
+        "game": "Pac-Man",
+        "en": "One pellet, and the ghosts start running from you.",
+        "ko": "파워 펠릿 하나를 삼키는 순간, 쫓아오던 유령들이 파랗게 질려 도망칩니다."
+      },
+      "commonMistake": {
+        "en": "Handing it out so often that strong becomes normal.",
+        "ko": "폭주 모드를 너무 자주 퍼주어서 '강한 상태'가 평범한 일상이 되어버리는 것."
+      },
+      "aiPrompt": {
+        "en": "Add a rare power spike (<=15% uptime) lasting 10 seconds that flips enemy AI from chase to flee, switches music tempo, and flashes a clear warning during the final 3 seconds before reverting.",
+        "ko": "플레이타임의 15% 이하로 드물게 발동하는 10초짜리 파워 스파이크를 만들어 줘. 발동 시 적이 추적에서 도주로 반전되고 음악이 바뀌며, 종료 3초 전부터 명확한 점멸 경고가 울린 뒤 원상 복귀되어야 해."
+      },
+      "genres": ["arcade", "action", "survivors", "puzzle", "platformer"],
+      "codeRecipes": {
+        "godot": "var spike_left := 0.0\nfunc trigger_spike() -> void:\n\tspike_left = 10.0\nfunc is_warning() -> bool:\n\treturn spike_left > 0.0 and spike_left <= 3.0",
+        "unity": "public bool IsHunter => spikeLeft > 0f;\npublic bool IsEndingWarning => spikeLeft > 0f && spikeLeft <= 3f;",
+        "typescript": "export function spikePhase(leftSec: number): 'hunted' | 'hunter' | 'warning' {\n  if (leftSec <= 0) return 'hunted';\n  return leftSec <= 3 ? 'warning' : 'hunter';\n}"
+      },
+      "auditRules": {
+        "positive": ["power_spike|fever_mode|star_power|flee_state|moonburst|overdrive"],
+        "smell": ["spike_duration\\s*[:=]\\s*([4-9]\\d|\\d{3})|permanent_invincible"]
+      }
+    },
+    {
+      "id": 11,
+      "slug": "the-comeback",
+      "category": "pacing-loop",
+      "title": { "en": "The Comeback", "ko": "역전의 기회 (컴백 보정)" },
+      "smellName": { "en": "Invisible Rubber-Band", "ko": "몰래 브레이크 밟기" },
+      "abstract": {
+        "en": "Help whoever is losing, so everyone believes they can still win.",
+        "ko": "뒤처진 플레이어에게 역전의 도구를 쥐여주어, 끝까지 승부를 포기하지 않게 하세요."
+      },
+      "figureCaption": {
+        "en": "The further behind you are, the better your luck gets.",
+        "ko": "선두와 멀어질수록 더 강력한 역전 카드가 손에 들어옵니다."
+      },
+      "theory": {
+        "en": "Matches lose all drama the moment victory becomes mathematically hopeless. Transparent gap-scaled assistance hands trailing players a high-skill lifeline without secretly sabotaging the leader.",
+        "ko": "이미 진 판이라는 생각이 드는 순간 게임은 끝납니다. 격차에 비례한 역전 아이템은 하위권에게 희망을 주되, 선두의 실력을 몰래 깎지 않아야 공정성이 무너지지 않습니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Measure the gap", "detail": "Use distance, score or lives." },
+          { "label": "Hand out a chance, not a win", "detail": "The player still has to use it well." },
+          { "label": "Fade it as they catch up", "detail": "No help once the race is close." }
+        ],
+        "ko": [
+          { "label": "격차를 정량 측정하세요", "detail": "선두와의 거리, 점수 차, 남은 목숨을 기준으로 삼습니다." },
+          { "label": "승리가 아닌 '기회'를 주세요", "detail": "아이템을 잘 써야 역전할 수 있게 조작 여지를 남깁니다." },
+          { "label": "따라잡으면 보정을 끄세요", "detail": "접전 구간에 들어가면 보조 효과를 자연스럽게 걷어냅니다." }
+        ]
+      },
+      "keyConstants": ["Gap metric: distance/score delta", "Leader handicap: 0 (never secretly slow 1st)", "Close-gap cutoff: within 10%"],
+      "seenIn": {
+        "game": "Mario Kart",
+        "en": "Last place gets the best items. First place gets a banana.",
+        "ko": "꼴찌는 로켓과 별을 얻고, 1등은 바나나 껍질만 얻습니다."
+      },
+      "commonMistake": {
+        "en": "Slowing the leader for no visible reason. It feels like cheating.",
+        "ko": "보이지 않는 곳에서 1등의 속도를 몰래 줄이는 것. 들키는 순간 사기 게임이 됩니다."
+      },
+      "aiPrompt": {
+        "en": "Scale item/drop weights by gap to the leader (distance or score delta), fading smoothly to neutral once within 10%. Give high-impact tools that still require skill, and never secretly throttle the leader's speed.",
+        "ko": "선두와의 거리·점수 격차에 비례해 더 좋은 아이템 확률이 올라가되, 격차가 10% 이내로 좁혀지면 보정이 사라지게 구현해 줘. 자동 승리가 아니라 활용 실력이 필요한 도구를 주고, 선두 속도를 몰래 깎는 고무줄 보정은 절대 넣지 마."
+      },
+      "genres": ["racing", "party", "multiplayer", "strategy", "sports"],
+      "codeRecipes": {
+        "godot": "func roll_item(gap_ratio: float) -> String:\n\tif gap_ratio > 0.55: return \"rocket\"\n\tif gap_ratio > 0.30: return \"boost\"\n\tif gap_ratio > 0.10: return \"shield\"\n\treturn \"banana\"",
+        "unity": "string PickItem(float gapRatio) => gapRatio > 0.55f ? \"Rocket\" : gapRatio > 0.30f ? \"Boost\" : gapRatio > 0.10f ? \"Shield\" : \"Banana\";",
+        "typescript": "export function comebackItem(gapRatio: number): 'rocket' | 'boost' | 'shield' | 'banana' {\n  if (gapRatio > 0.55) return 'rocket';\n  if (gapRatio > 0.3) return 'boost';\n  if (gapRatio > 0.1) return 'shield';\n  return 'banana';\n}"
+      },
+      "auditRules": {
+        "positive": ["comeback|gap_ratio|distance_to_leader|underdog|catch_up"],
+        "smell": ["slow_leader|leader_penalty|rubber_band_nerf"]
+      }
+    },
+    {
+      "id": 12,
+      "slug": "the-closing-space",
+      "category": "pacing-loop",
+      "title": { "en": "The Closing Space", "ko": "좁혀지는 안전 구역" },
+      "smellName": { "en": "Unwinnable Storm", "ko": "플레이어보다 빠른 자기장" },
+      "abstract": {
+        "en": "Shrink the safe area over time. Players are pushed together, and every match builds to a finish.",
+        "ko": "시간이 지날수록 안전 지대를 단계적으로 줄이세요. 맵 자체가 모든 판을 클라이맥스로 몰아넣습니다."
+      },
+      "figureCaption": {
+        "en": "The map does the work. Nobody can hide until the end.",
+        "ko": "맵이 알아서 갈등을 만듭니다. 끝까지 숨어 있을 곳은 없습니다."
+      },
+      "theory": {
+        "en": "A shrinking boundary guarantees pacing convergence even in open sandboxes. Announcing each circle early turns spatial compression into strategic routing instead of unfair sudden death.",
+        "ko": "넓은 자유 탐색에서 좁은 최종 결전으로 자연스럽게 흐름을 압축합니다. 다음 구역을 미리 예고해야 이동 전략이 생기고 억울한 장외사가 줄어듭니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Start wide", "detail": "Give players time to explore." },
+          { "label": "Shrink in steps", "detail": "Announce each one before it moves." },
+          { "label": "End in a tiny space", "detail": "The last minute should be chaos." }
+        ],
+        "ko": [
+          { "label": "넓게 시작하세요", "detail": "초반에는 탐색과 파밍의 여유를 줍니다." },
+          { "label": "단계별로 예고하며 줄이세요", "detail": "수축 30초 전에 다음 안전 구역을 맵에 미리 표시합니다." },
+          { "label": "아주 좁은 공간에서 끝내세요", "detail": "마지막 1분은 피할 수 없는 정면 충돌이 일어나야 합니다." }
+        ]
+      },
+      "keyConstants": ["Shrink phases: 5 steps", "Pre-shrink notice: 30 s", "Shrink speed <= 0.85x player sprint"],
+      "seenIn": {
+        "game": "Fortnite",
+        "en": "The storm turns a huge island into one small fight.",
+        "ko": "폭풍이 거대한 섬 전체를 단 하나의 좁은 결전장으로 압축합니다."
+      },
+      "commonMistake": {
+        "en": "Closing so fast that players die to the zone and not to each other.",
+        "ko": "자기장이 너무 빨라서 서로 싸우기도 전에 구역 피해로 죽게 만드는 것."
+      },
+      "aiPrompt": {
+        "en": "Implement a 5-step shrinking safe zone. Announce the next circle on the map 30s before moving, keep shrink speed slower than player movement speed, and ramp outside-zone damage per phase.",
+        "ko": "5단계로 줄어드는 안전 구역 시스템을 만들어 줘. 수축 30초 전에 다음 구역을 지도에 예고하고, 수축 속도는 플레이어 이동 속도보다 느리게(85% 이하) 유지하면서 단계가 오를수록 구역 밖 피해를 키우게 해 줘."
+      },
+      "genres": ["battle-royale", "survival", "multiplayer", "action", "arcade"],
+      "codeRecipes": {
+        "godot": "const PHASES := [1.0, 0.72, 0.48, 0.26, 0.10]\nconst DPS := [1.0, 2.0, 5.0, 8.0, 12.0]\nconst WARN_SEC := 30.0",
+        "unity": "static readonly float[] RadiusRatio = { 1f, 0.72f, 0.48f, 0.26f, 0.10f };\nstatic readonly float[] ZoneDps = { 1f, 2f, 5f, 8f, 12f };",
+        "typescript": "export const STORM_PHASES = [\n  { radius: 1.0, dps: 1, warnSec: 30 },\n  { radius: 0.72, dps: 2, warnSec: 30 },\n  { radius: 0.48, dps: 5, warnSec: 25 },\n  { radius: 0.26, dps: 8, warnSec: 20 },\n  { radius: 0.10, dps: 12, warnSec: 15 }\n];"
+      },
+      "auditRules": {
+        "positive": ["safe_zone|storm_radius|shrink_phase|closing_circle|zone_dps"],
+        "smell": ["shrink_speed\\s*>\\s*player_speed"]
+      }
+    },
+    {
+      "id": 13,
+      "slug": "so-close",
+      "category": "pacing-loop",
+      "title": { "en": "So Close", "ko": "아, 진짜 아깝다 (니어 미스)" },
+      "smellName": { "en": "Rigged Near-Miss", "ko": "조작된 아까움" },
+      "abstract": {
+        "en": "Show players how near they were when they lost. 'Almost' is why they press retry.",
+        "ko": "실패한 순간 목표까지 얼마나 가까웠는지 딱 한 줄로 보여주세요. '거의 다 깼는데'가 재도전 버튼입니다."
+      },
+      "figureCaption": {
+        "en": "A loss at 94% feels like a promise.",
+        "ko": "94%에서 당한 패배는 좌절이 아니라 다음 판 승리의 약속처럼 느껴집니다."
+      },
+      "theory": {
+        "en": "Zeigarnik tension peaks right next to completion. Showing one honest progress bar with the player's death point and personal-best line turns failure into proof that victory is reachable.",
+        "ko": "미완성 효과(자이가르닉 효과)는 목표 직전에서 가장 강합니다. 패배 화면에 군더더기 없이 진행 바 하나와 최고 기록 마커를 찍어주면 실패가 '깰 수 있다'는 증거로 바뀝니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Track the progress", "detail": "Distance, boss health or time." },
+          { "label": "Show it when they lose", "detail": "One bar, one marker, no clutter." },
+          { "label": "Mark their best", "detail": "Give them a line to beat." }
+        ],
+        "ko": [
+          { "label": "진행률을 정확히 측정하세요", "detail": "거리, 보스 체력, 남은 목표 개수 등 핵심 지표 하나를 추적합니다." },
+          { "label": "패배 순간 깔끔하게 보여주세요", "detail": "바 하나, 사망 지점 마커 하나. 잡다한 텍스트를 뺍니다." },
+          { "label": "개인 최고 기록을 표시하세요", "detail": "이번에 넘어야 할 나만의 기준선을 그려줍니다." }
+        ]
+      },
+      "keyConstants": ["Lose screen elements: 1 progress bar + 1 PB marker + 1 Retry CTA", "Truthfulness: 100% real progress (never spoofed)"],
+      "seenIn": {
+        "game": "Cuphead",
+        "en": "When a boss beats you, you see how far you got.",
+        "ko": "보스에게 당하면 단계별 구간 선 위에서 내가 깃발 바로 앞까지 왔음을 보여줍니다."
+      },
+      "commonMistake": {
+        "en": "Faking the near miss. Players notice, and they stop trusting you.",
+        "ko": "실제보다 더 아깝게 보이도록 진행 바를 속이는 것. 유저가 눈치채는 순간 신뢰가 무너집니다."
+      },
+      "aiPrompt": {
+        "en": "On the lose/out-of-moves screen, render one clean, strictly truthful progress bar showing where the attempt ended, a marker for the player's personal best on this stage, and place the primary Retry/Continue button directly underneath.",
+        "ko": "패배·이동 수 소진 화면에 이번 시도가 끝난 지점과 개인 최고 기록(PB) 마커를 정직하게 표시하는 진행 바 1개를 띄우고, 바로 아래에 재도전·이어하기 버튼을 배치해 줘. 수치를 부풀리거나 조작하는 눈속임은 절대 금지야."
+      },
+      "genres": ["platformer", "puzzle", "action", "roguelike", "rhythm"],
+      "codeRecipes": {
+        "godot": "var progress := clampf(float(cleared_goals) / float(max(1, total_goals)), 0.0, 1.0)\nvar best_progress := maxf(stage_best.get(level, 0.0), progress)\nstage_best[level] = best_progress",
+        "unity": "float pct = Mathf.Clamp01((float)done / Mathf.Max(1, total));\nfloat best = Mathf.Max(bestByStage.GetValueOrDefault(level), pct);",
+        "typescript": "export function nearMissSummary(done: number, total: number, prevBest: number) {\n  const pct = Math.min(1, Math.max(0, done / Math.max(1, total)));\n  return { pct, best: Math.max(prevBest, pct), isNewBest: pct > prevBest };\n}"
+      },
+      "auditRules": {
+        "positive": ["near_miss|lose_progress|personal_best|remaining_goals|death_marker"],
+        "smell": ["fake_near_miss|clamp.*0\\.95|rigged_progress"]
+      }
+    },
+    {
+      "id": 14,
+      "slug": "instant-retry",
+      "category": "pacing-loop",
+      "title": { "en": "Instant Retry", "ko": "1초 미만 즉시 재도전" },
+      "smellName": { "en": "Menu Purgatory", "ko": "재도전 메뉴 지옥" },
+      "abstract": {
+        "en": "Put players back in the game in under a second. Hard games stay fun when failing is quick.",
+        "ko": "실패 후 1초 안에 다시 플레이 상태로 돌려보내세요. 실패가 가벼울수록 어려운 게임도 즐겁습니다."
+      },
+      "figureCaption": {
+        "en": "The shorter the loop, the more often they go around it.",
+        "ko": "실패→재시작 루프가 짧을수록 플레이어는 훨씬 더 많이 도전합니다."
+      },
+      "theory": {
+        "en": "Retry latency is friction against flow. Reloading scenes, playing unskippable death animations, or showing 'Are you sure?' modals gives players time to close the app; in-memory state resets keep muscle memory hot.",
+        "ko": "재시작 로딩과 긴 사망 연출, 확인 팝업은 플레이어에게 '앱을 끌 틈'을 줍니다. 씬 리로드 없이 메모리 상태만 0.5초 안에 초기화하면 손에 익은 감각 그대로 다시 뛰어들게 됩니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Cut every screen", "detail": "No menu, no loading, no confirm." },
+          { "label": "Restart close by", "detail": "Don't make them replay the easy part." },
+          { "label": "Reset everything cleanly", "detail": "Same level, same start, every time." }
+        ],
+        "ko": [
+          { "label": "중간 화면을 전부 자르세요", "detail": "로딩, 메뉴 복귀, '정말 다시 할까요?' 확인창을 없앱니다." },
+          { "label": "바로 앞에서 시작하세요", "detail": "이미 쉬운 구간을 지겹게 반복시키지 마세요." },
+          { "label": "상태를 메모리에서 깔끔히 초기화하세요", "detail": "씬을 통째로 다시 읽지 않고 좌표·타이머·엔티티만 즉시 리셋합니다." }
+        ]
+      },
+      "keyConstants": ["Fail-to-input latency: < 1,000 ms (target 300–600 ms)", "Confirm dialogs: 0", "Reset method: in-memory state reset"],
+      "seenIn": {
+        "game": "Super Meat Boy",
+        "en": "You are running again before you can get annoyed.",
+        "ko": "짜증이 올라오기도 전에 이미 다시 달리고 있습니다."
+      },
+      "commonMistake": {
+        "en": "A slow death animation that nobody can skip.",
+        "ko": "건너뛸 수도 없는 3초짜리 느린 사망 연출을 매번 강제로 보여주는 것."
+      },
+      "aiPrompt": {
+        "en": "Make retry put the player back into live control in under 1 second with a single button press. Do not reload the scene from disk; reset positions, timers, and entities cleanly in memory, and allow skipping any death animation immediately.",
+        "ko": "실패 시 버튼 한 번으로 1초 미만 안에 다시 조작 가능하도록 만들어 줘. 씬을 디스크에서 다시 로드하지 말고 메모리에서 위치·타이머·상태만 깔끔히 리셋하고, 사망 연출은 탭 즉시 건너뛸 수 있게 구현해 줘."
+      },
+      "genres": ["platformer", "arcade", "puzzle", "action", "racing"],
+      "codeRecipes": {
+        "godot": "# Avoid get_tree().reload_current_scene() on hot retries!\nfunc instant_retry() -> void:\n\tplayer.reset_to(checkpoint_pos)\n\tfor e in entities: e.reset_state()\n\tstage_timer = 0.0\n\tinput_locked = false",
+        "unity": "// Avoid SceneManager.LoadScene for fast retries\npublic void InstantRetry() {\n    player.ResetTo(checkpoint);\n    foreach (var e in pool) e.ResetState();\n}",
+        "typescript": "export function instantRetry(initialSnapshot: GameState): GameState {\n  return structuredClone(initialSnapshot); // < 1ms in-memory reset\n}"
+      },
+      "auditRules": {
+        "positive": ["instant_retry|reset_state|reset_grid|quick_restart|skip_animation"],
+        "smell": ["reload_current_scene|SceneManager\\.LoadScene.*retry|window\\.location\\.reload|death_delay\\s*[:=]\\s*([2-9]|\\d{2})"]
+      }
+    },
+    {
+      "id": 15,
+      "slug": "the-surprise-reward",
+      "category": "discovery-comp",
+      "title": { "en": "The Surprise Reward", "ko": "뜻밖의 대박 보상" },
+      "smellName": { "en": "Empty or Paywalled Loot", "ko": "빈 상자 · 사행성 함정" },
+      "abstract": {
+        "en": "Keep most rewards small and make a few of them huge. Not knowing is the fun part.",
+        "ko": "대부분은 소소한 보상을 주되, 드물게 초대박이 터지게 하세요. 열기 전의 기대감이 재미입니다."
+      },
+      "figureCaption": {
+        "en": "Most chests are fine. One of them makes the whole session.",
+        "ko": "대부분은 평범하지만, 그중 단 하나가 오늘 플레이 전체를 기억에 남게 만듭니다."
+      },
+      "theory": {
+        "en": "Variable-ratio rewards paired with a guaranteed floor (never empty) and a hidden pity cap deliver pure slot-free delight—as long as they are earned through gameplay, never sold as real-money loot boxes.",
+        "ko": "변동 비율 보상은 기대감을 극대화합니다. 단, 꽝(빈 상자)을 없애고 천장(Pity)을 두며, 현금 결제 뽑기로 변질시키지 않아야 건강한 재미로 남습니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Always give something", "detail": "An empty chest just feels bad." },
+          { "label": "Make the big one rare", "detail": "Start around 1 in 20." },
+          { "label": "Build up the reveal", "detail": "Two seconds of suspense before the prize." }
+        ],
+        "ko": [
+          { "label": "최소 보상을 항상 주세요", "detail": "빈 상자나 꽝은 기대감을 배신감으로 바꿉니다." },
+          { "label": "대박은 귀하게 두세요", "detail": "약 5%(20회 중 1회)로 시작하고 30회 천장(보장)을 겁니다." },
+          { "label": "열리는 2초의 서스펜스를 만드세요", "detail": "흔들림·빛·음정 상승으로 개봉 순간을 공연처럼 연출합니다." }
+        ]
+      },
+      "keyConstants": ["Jackpot rate: 5% (1 in 20)", "Pity guarantee: 30 opens", "Reveal anticipation: 1.5–2.0 s", "Empty-drop rate: 0%"],
+      "seenIn": {
+        "game": "Vampire Survivors",
+        "en": "A chest can hold one, three or five upgrades.",
+        "ko": "보스 상자에서 1개·3개·5개 업그레이드가 터지며 화려한 팡파르가 울립니다."
+      },
+      "commonMistake": {
+        "en": "Selling the surprise for real money. That is gambling, not fun.",
+        "ko": "이 확률형 서프라이즈를 현금 결제로 파는 것. 그건 게임의 재미가 아니라 사행성입니다."
+      },
+      "aiPrompt": {
+        "en": "Make earned gameplay chests always grant at least a small reward (never empty), roll a ~5% jackpot chance, and guarantee a jackpot via a 30-chest pity counter. Add a 2-second suspense reveal (skippable after 1st time). Never lock random chests behind real-money purchases.",
+        "ko": "플레이로 얻는 상자가 절대 비어 있지 않고 기본 보상을 주되 약 5% 확률로 대박이 터지며, 30회마다 대박을 보장하는 천장 카운터를 구현해 줘. 2초간의 개봉 서스펜스 연출을 넣고, 확률형 상자를 유료 현금 결제로 팔지는 마."
+      },
+      "genres": ["survivors", "roguelike", "rpg", "puzzle", "idle"],
+      "codeRecipes": {
+        "godot": "var since_jackpot := 0\nfunc open_chest() -> String:\n\tsince_jackpot += 1\n\tif since_jackpot >= 30 or randf() < 0.05:\n\t\tsince_jackpot = 0\n\t\treturn \"JACKPOT\"\n\treturn \"SMALL\"",
+        "unity": "public RewardTier OpenChest() {\n    sinceJackpot++;\n    if (sinceJackpot >= 30 || Random.value < 0.05f) { sinceJackpot = 0; return RewardTier.Jackpot; }\n    return RewardTier.Small;\n}",
+        "typescript": "export function rollChest(sinceJackpot: number, rng = Math.random()) {\n  const hit = sinceJackpot + 1 >= 30 || rng < 0.05;\n  return { tier: hit ? 'jackpot' : 'small', nextPity: hit ? 0 : sinceJackpot + 1 };\n}"
+      },
+      "auditRules": {
+        "positive": ["pity_counter|jackpot_rate|chest_reveal|variable_reward|surprise_chest"],
+        "smell": ["empty_chest|lootbox_iap|gacha_purchase|drop_nothing"]
+      }
+    },
+    {
+      "id": 16,
+      "slug": "race-your-ghost",
+      "category": "discovery-comp",
+      "title": { "en": "Race Your Ghost", "ko": "내 고스트와 경주하기" },
+      "smellName": { "en": "Unreachable World Record", "ko": "벽 느끼는 세계 기록" },
+      "abstract": {
+        "en": "Let players compete with their own best run. The opponent is always exactly good enough.",
+        "ko": "플레이어가 자기 자신의 최고 기록과 달리게 하세요. 언제나 딱 나만큼 잘하는 완벽한 라이벌이 됩니다."
+      },
+      "figureCaption": {
+        "en": "You are racing somebody who plays just like you.",
+        "ko": "가장 공정하고 이기고 싶은 상대는 어제의 나 자신입니다."
+      },
+      "theory": {
+        "en": "A personal-best ghost guarantees Flow Channel matchmaking for every skill tier simultaneously: never impossibly fast like a world record, never trivially slow like an easy bot, with live split deltas ('-0.4s') feeding instant pride.",
+        "ko": "개인 최고 기록(PB) 고스트는 모든 실력대 유저에게 완벽한 매칭을 제공합니다. 세계 1위 기록은 벽처럼 느껴지지만, '0.4초 앞섬'이라는 실시간 격차는 끝없는 재도전을 부릅니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Record the best run", "detail": "Save position and rotation over time." },
+          { "label": "Play it back see-through", "detail": "It must never block or distract." },
+          { "label": "Show the gap live", "detail": "'0.4 s ahead' is all they need." }
+        ],
+        "ko": [
+          { "label": "최고 기록을 20Hz로 기록하세요", "detail": "초당 20회 위치·회전(또는 턴별 점수)을 가볍게 저장합니다." },
+          { "label": "반투명·충돌 없음으로 재생하세요", "detail": "시야를 가리거나 물리 충돌을 일으켜서는 안 됩니다." },
+          { "label": "실시간 격차를 한 줄로 띄우세요", "detail": "'-0.4초 앞섬' 숫자 하나면 충분합니다." }
+        ]
+      },
+      "keyConstants": ["Sample rate: 20 Hz (50ms)", "Ghost opacity: 25–35% + zero collision", "Default rival: Personal Best (not WR)"],
+      "seenIn": {
+        "game": "Trackmania",
+        "en": "You restart again and again to beat a ghost by a hair.",
+        "ko": "내 고스트를 0.01초라도 앞지르기 위해 수십 번씩 재시작 버튼을 누릅니다."
+      },
+      "commonMistake": {
+        "en": "Only offering the world record. Most players will never get near it.",
+        "ko": "세계 1위 고스트만 보여주는 것. 대부분의 유저는 첫 코너에서 사라지는 고스트를 보고 포기합니다."
+      },
+      "aiPrompt": {
+        "en": "Record the player's personal best run at 20Hz (position/rotation or turn-by-turn score curve) and replay it as a non-colliding translucent ghost (30% opacity) with a live time/score split indicator ('-0.4s ahead'). Default to Personal Best rather than World Record.",
+        "ko": "플레이어의 개인 최고 기록을 초당 20회(또는 턴별 점수 곡선) 저장해 충돌 없는 반투명(30%) 고스트로 재생하고, 실시간 격차('-0.4초 앞섬')를 띄워 줘. 기본 상대는 세계 기록이 아니라 반드시 '내 최고 기록'이어야 해."
+      },
+      "genres": ["racing", "platformer", "arcade", "rhythm", "puzzle"],
+      "codeRecipes": {
+        "godot": "const SAMPLE_DT := 0.05 # 20Hz\nvar frames: Array[Vector3] = [] # x, y, rot\nfunc sample_ghost(pos: Vector2, rot: float) -> void:\n\tframes.append(Vector3(pos.x, pos.y, rot))",
+        "unity": "const float SampleDt = 0.05f;\nstruct GhostFrame { public Vector2 Pos; public float Rot; }",
+        "typescript": "export interface GhostSample { tMs: number; x: number; y: number; rot: number }\nexport function interpolateGhost(samples: GhostSample[], tMs: number) {\n  const i = Math.min(samples.length - 1, Math.floor(tMs / 50));\n  return samples[Math.max(0, i)];\n}"
+      },
+      "auditRules": {
+        "positive": ["ghost_frame|ghost_replay|personal_best_ghost|split_delta|record_run"],
+        "smell": ["world_record_only|ghost_collision\\s*[:=]\\s*true"]
+      }
+    },
+    {
+      "id": 17,
+      "slug": "the-hidden-shortcut",
+      "category": "discovery-comp",
+      "title": { "en": "The Hidden Shortcut", "ko": "숨겨진 지름길" },
+      "smellName": { "en": "Developer-Only Secret", "ko": "개발자만 아는 지름길" },
+      "abstract": {
+        "en": "Hide a faster way. Finding it makes players feel smarter than the game.",
+        "ko": "더 빠른 숨은 길을 넣어두세요. 발견한 순간 플레이어는 게임보다 자신이 똑똑하다고 느낍니다."
+      },
+      "figureCaption": {
+        "en": "The same start and finish, with one path only for the curious.",
+        "ko": "출발점과 도착점은 같지만, 호기심 많은 사람만 발견하는 지름길이 있습니다."
+      },
+      "theory": {
+        "en": "A subtle environmental tell paired with skillful execution creates word-of-mouth pride. Players who spot the crack in the wall immediately want to show a friend or post a clip.",
+        "ko": "벽의 미세한 금이나 동전 궤적 같은 작은 단서를 눈치채고 기술로 통과했을 때 생기는 우월감은, 친구에게 공유하고 싶게 만드는 가장 강력한 바이럴 장치입니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Leave a small clue", "detail": "A gap, a coin, a crack in the wall." },
+          { "label": "Make it take skill", "detail": "Finding it is step one. Using it is step two." },
+          { "label": "Let it save real time", "detail": "It has to be worth telling a friend." }
+        ],
+        "ko": [
+          { "label": "작은 시각 단서를 남기세요", "detail": "벽의 균열, 어긋난 타일, 살짝 비치는 코인 같은 힌트를 둡니다." },
+          { "label": "통과에 작은 기술을 요구하세요", "detail": "발견이 1단계, 성공적인 실행이 2단계여야 성취감이 배가됩니다." },
+          { "label": "체감되는 이득을 주세요", "detail": "스테이지 시간이나 이동 수를 10~15% 이상 줄여줘야 자랑할 맛이 납니다." }
+        ]
+      },
+      "keyConstants": ["Time/move saved: 10–15%", "Visual tell: subtle diegetic clue", "Discovery + skill two-step"],
+      "seenIn": {
+        "game": "Super Mario Bros.",
+        "en": "Run along the ceiling and you find the warp zone.",
+        "ko": "천장 위로 올라가 달리면 스테이지를 통째로 건너뛰는 워프 존이 나타납니다."
+      },
+      "commonMistake": {
+        "en": "Hiding it so well that nobody ever finds it.",
+        "ko": "단서 없이 너무 완벽하게 숨겨서 개발자 말고는 아무도 발견 못 하게 만드는 것."
+      },
+      "aiPrompt": {
+        "en": "Add one hidden shortcut per level signaled by a subtle environmental clue (wall crack, coin trail, or pattern hint). Require a bit of execution skill to take it, and ensure it saves a meaningful 10-15% of time or moves.",
+        "ko": "각 레벨마다 벽의 균열·코인 궤적 같은 은은한 시각 단서가 있는 숨겨진 지름길을 1곳씩 배치해 줘. 발견 후 약간의 조작 실력이 필요하며, 성공 시 클리어 시간이나 이동 수를 10~15% 이상 확실히 아껴 주도록 만들어 줘."
+      },
+      "genres": ["platformer", "racing", "metroidvania", "action", "puzzle"],
+      "codeRecipes": {
+        "godot": "# Tag secret seam with subtle cracked decal + breakable collider\nexport var shortcut_hint_alpha := 0.35\nfunc on_shortcut_entered() -> void:\n\temit_signal(\"shortcut_found\", time_saved_sec)",
+        "unity": "public void TriggerShortcut(float savedSec) {\n    if (!discovered) { discovered = true; OnShortcutFound?.Invoke(savedSec); }\n}",
+        "typescript": "export const SHORTCUT_SPEC = { minSavingsPct: 0.12, clueVisibleWithoutGuide: true } as const;"
+      },
+      "auditRules": {
+        "positive": ["shortcut|secret_wall|warp_zone|hidden_path|breakable_seam"],
+        "smell": ["clue_visible\\s*[:=]\\s*false|invisible_unhinted"]
+      }
+    },
+    {
+      "id": 18,
+      "slug": "tension-and-release",
+      "category": "risk-tension",
+      "title": { "en": "Tension and Release", "ko": "긴장과 이완 (페이싱 곡선)" },
+      "smellName": { "en": "Flatline Exhaustion", "ko": "쉼 없는 소음" },
+      "abstract": {
+        "en": "Follow every intense moment with a quiet one. Without rest, nothing feels intense.",
+        "ko": "모든 격렬한 순간 뒤에 진짜 휴식을 붙이세요. 쉼표가 없으면 어떤 클라이맥스도 시끄럽기만 합니다."
+      },
+      "figureCaption": {
+        "en": "Each peak is higher than the last, with room to breathe between.",
+        "ko": "고조되는 봉우리 사이에 숨 쉴 골짜기가 있어야 보스전이 빛납니다."
+      },
+      "theory": {
+        "en": "Human arousal habituates quickly under nonstop stimulation. Sawtooth pacing—Fight → Breathe → Bigger Fight → Breathe → Boss—resets sensory sensitivity so every peak hits harder than the last.",
+        "ko": "자극이 끊임없이 이어지면 뇌는 5분 만에 무뎌집니다. 전투→숨 고르기→더 큰 전투→숨 고르기→보스의 톱니바퀴 곡선(Sawtooth)을 그려야 매 절정이 더 강하게 박힙니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Plan the peaks", "detail": "Draw the curve before you build the level." },
+          { "label": "Give real rest", "detail": "No enemies, softer music, a nice view." },
+          { "label": "Save the highest for last", "detail": "Each peak should beat the one before." }
+        ],
+        "ko": [
+          { "label": "레벨 제작 전에 곡선부터 그리세요", "detail": "난이도·밀도 봉우리를 미리 배치합니다." },
+          { "label": "진짜 휴식 구간을 주세요", "detail": "적 없음, 잔잔한 음악, 풍경 감상이나 보상으로 20~30초 숨을 돌립니다." },
+          { "label": "가장 높은 봉우리는 맨 마지막에 두세요", "detail": "이전 절정보다 다음 절정이 조금씩 더 높아져야 합니다." }
+        ]
+      },
+      "keyConstants": ["Rest valley: 20–30 s calm music", "Sawtooth difficulty: Easy → Hard (5th) → Super Hard (10th)", "Escalating peak intensity"],
+      "seenIn": {
+        "game": "Left 4 Dead",
+        "en": "A hidden director builds the pressure, then lets you breathe.",
+        "ko": "보이지 않는 AI 디렉터가 웨이브 압박을 끌어올린 뒤 반드시 숨 고를 틈을 줍니다."
+      },
+      "commonMistake": {
+        "en": "Constant action. After five minutes it is only noise.",
+        "ko": "처음부터 끝까지 똑같이 몰아치는 것. 5분만 지나면 긴장이 아니라 피로한 소음이 됩니다."
+      },
+      "aiPrompt": {
+        "en": "Structure level/campaign pacing as an escalating sawtooth curve (peaks and rest valleys). After every major spike/hard stage, give 20-30s of calm music with no enemies (or a breezy breather stage), and make each peak tougher than the previous.",
+        "ko": "레벨과 캠페인 흐름을 점진적으로 높아지는 톱니바퀴(긴장→이완) 곡선으로 설계해 줘. 큰 전투나 하드 스테이지 직후에는 반드시 20~30초의 적 없는 휴식 구간(또는 쾌적한 브리더 스테이지)과 잔잔한 음악을 두고, 각 절정은 이전보다 더 높게 구성해 줘."
+      },
+      "genres": ["action", "horror", "puzzle", "roguelike", "platformer"],
+      "codeRecipes": {
+        "godot": "enum Beat { BREATHE, FIGHT, BIGGER_FIGHT, BOSS }\nfunc stage_beat(level: int) -> Beat:\n\tif level % 10 == 0: return Beat.BOSS\n\tif level % 5 == 0: return Beat.BIGGER_FIGHT\n\tif level % 5 == 1 and level > 1: return Beat.BREATHE\n\treturn Beat.FIGHT",
+        "unity": "public enum PacingState { BuildUp, Peak, Relax }\npublic float RelaxDurationSec => 25f;",
+        "typescript": "export function pacingCurve(level: number): 'breathe' | 'fight' | 'hard' | 'boss' {\n  if (level % 10 === 0) return 'boss';\n  if (level % 5 === 0) return 'hard';\n  if (level > 1 && level % 5 === 1) return 'breathe';\n  return 'fight';\n}"
+      },
+      "auditRules": {
+        "positive": ["ai_director|pacing_curve|breathe|sawtooth|rest_duration|relax_phase|super_hard"],
+        "smell": ["spawn_forever|constant_wave|rest_duration\\s*[:=]\\s*0"]
+      }
+    },
+    {
+      "id": 19,
+      "slug": "tools-that-open-the-world",
+      "category": "discovery-comp",
+      "title": { "en": "Tools That Open the World", "ko": "세계를 여는 도구 (메트로배니아)" },
+      "smellName": { "en": "One-Door Rust Key", "ko": "1회용 녹슨 열쇠" },
+      "abstract": {
+        "en": "Show players a place they can't reach yet. Later, give them the tool that gets them there.",
+        "ko": "아직 닿지 못하는 장소를 초반에 먼저 보여주고, 나중에 그곳을 열면서 평소 플레이도 바꿀 도구를 주세요."
+      },
+      "figureCaption": {
+        "en": "The world didn't change. The player did.",
+        "ko": "세상은 그대로인데, 플레이어가 달라져서 길이 열립니다."
+      },
+      "theory": {
+        "en": "Foreshadowed barriers plant curiosity hooks early. When the unlock is a joyful movement or combat verb—not a single-use key—returning to earlier areas feels like dramatic personal growth.",
+        "ko": "1시간 차에 올려다봤던 높은 절벽을 3시간 차에 얻은 갈고리로 넘어설 때 성장 체감이 폭발합니다. 단, 문 하나만 여는 열쇠가 아니라 일상 전투·이동에서도 재밌는 도구여야 합니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Show the locked place early", "detail": "They need to remember it." },
+          { "label": "Give a tool, not a key", "detail": "It should also be fun everywhere else." },
+          { "label": "Lead them back", "detail": "Pass the old spot soon after they get it." }
+        ],
+        "ko": [
+          { "label": "못 가는 곳을 초반에 미리 보여주세요", "detail": "기억에 남는 실루엣과 '?' 호기심을 심어둡니다." },
+          { "label": "열쇠가 아니라 '도구'를 주세요", "detail": "문만 여는 아이템이 아니라 일반 플레이 자체를 즐겁게 바꾸는 능력이어야 합니다." },
+          { "label": "자연스럽게 옛 길로 되돌아가게 하세요", "detail": "도구를 얻은 직후 아까 못 넘었던 장소를 지나치게 동선을 짭니다." }
+        ]
+      },
+      "keyConstants": ["Foreshadowed gates: >= 3 visible early", "Multi-use verb: traversal + combat/puzzle", "Backtrack proximity: within 10 mins of unlock"],
+      "seenIn": {
+        "game": "Metroid",
+        "en": "The Morph Ball turns tiny gaps into new paths.",
+        "ko": "모프 볼을 얻는 순간 초반에 지나쳤던 좁은 틈들이 전부 새로운 통로로 바뀝니다."
+      },
+      "commonMistake": {
+        "en": "A tool that works on one door and is never used again.",
+        "ko": "특정 문 하나만 열고 나면 다시는 쓸 일이 없는 1회성 열쇠처럼 만드는 것."
+      },
+      "aiPrompt": {
+        "en": "Place at least three visible but unreachable areas early in the progression. Later grant a versatile movement/gameplay tool (not a single-door key) that opens all three AND remains useful in regular combat/play, then route the player past one locked spot soon after.",
+        "ko": "초반 구역에 눈으로 보이지만 아직 못 가는 장소 3곳을 먼저 배치해 줘. 이후 특정 문 하나만 여는 열쇠가 아니라 평소 플레이에서도 재밌게 쓰이는 이동·조작 도구를 얻게 하고, 획득 직후 옛 장소를 자연스럽게 다시 지나가게 동선을 연결해 줘."
+      },
+      "genres": ["metroidvania", "adventure", "platformer", "rpg", "puzzle"],
+      "codeRecipes": {
+        "godot": "var abilities := {}\nfunc unlock_tool(id: String) -> void:\n\tabilities[id] = true\nfunc can_cross(gate_req: String) -> bool:\n\treturn abilities.get(gate_req, false)",
+        "unity": "public HashSet<string> Tools = new();\npublic bool CanTraverse(string req) => Tools.Contains(req);",
+        "typescript": "export function canReach(tools: Set<string>, gate: { requiredTool: string }) {\n  return tools.has(gate.requiredTool);\n}"
+      },
+      "auditRules": {
+        "positive": ["unlock_tool|grappling_hook|ability_gate|metroid|double_jump|morph_ball"],
+        "smell": ["consume_key_once|single_use_key"]
+      }
+    },
+    {
+      "id": 20,
+      "slug": "systems-that-collide",
+      "category": "build-systems",
+      "title": { "en": "Systems That Collide", "ko": "충돌하는 시스템 (창발성)" },
+      "smellName": { "en": "Scripted Rails", "ko": "창의성 차단 벽" },
+      "abstract": {
+        "en": "Make simple rules that affect each other. Players will invent things you never planned.",
+        "ko": "서로 영향을 주는 단순한 전역 규칙을 만드세요. 개발자도 상상 못한 해법을 플레이어가 발명합니다."
+      },
+      "figureCaption": {
+        "en": "Four simple parts, and a dozen things that can happen.",
+        "ko": "단 네 개의 단순한 요소가 맞물려 수십 가지 사건을 만들어냅니다."
+      },
+      "theory": {
+        "en": "Systemic chemistry beats bespoke scripting. When 'fire burns grass', 'wind spreads fire', and 'updraft lifts player' apply universally to players, enemies, and props alike, emergent play turns every puzzle into a playground.",
+        "ko": "특정 오브젝트에만 작동하는 스크립트 대신 '불은 풀을 태우고, 바람은 불을 번지게 하며, 상승기류는 플레이어를 띄운다'는 전역 물리·화학 규칙을 깔아두면 게임 전체가 놀이터가 됩니다."
+      },
+      "howToBuild": {
+        "en": [
+          { "label": "Write rules, not scripts", "detail": "'Fire burns grass', everywhere, always." },
+          { "label": "Connect every new thing", "detail": "Each should touch at least two others." },
+          { "label": "Leave the exploits in", "detail": "If it's fun and fair, it's a feature." }
+        ],
+        "ko": [
+          { "label": "스크립트가 아니라 전역 규칙을 쓰세요", "detail": "'불은 풀을 태운다'가 특정 방이 아니라 세계 어디서나 작동해야 합니다." },
+          { "label": "새 요소를 추가할 때마다 최소 2개와 연결하세요", "detail": "고립된 기믹 대신 기존 원소·물리와 상호작용하게 만듭니다." },
+          { "label": "기발한 꼼수를 막지 마세요", "detail": "재밌고 공정한 변칙 해법은 버그가 아니라 최고의 피처입니다." }
+        ]
+      },
+      "keyConstants": ["Interaction matrix: >= 4 universal elements", "Cross-links per new object: >= 2", "Applies to: props + player + enemies"],
+      "seenIn": {
+        "game": "Breath of the Wild",
+        "en": "Burn the grass, and the rising air lifts your glider.",
+        "ko": "풀밭에 불을 지르면 상승기류가 생겨 패러세일로 절벽을 단숨에 날아오릅니다."
+      },
+      "commonMistake": {
+        "en": "Blocking every clever solution so only yours works.",
+        "ko": "개발자가 의도한 정답 하나만 통과시키고 플레이어의 기발한 해법을 전부 막아 버리는 것."
+      },
+      "aiPrompt": {
+        "en": "Define a universal interaction matrix across elements (e.g., fire burns grass, wind spreads fire and creates updrafts, water extinguishes fire and conducts electricity) applied globally to props, enemies, and the player. Ensure every new system connects to at least two existing rules.",
+        "ko": "특정 스테이지 전용 스크립트가 아니라, 불·풀·바람·물 같은 전역 상호작용 규칙 매트릭스를 정의해 소품·적·플레이어 모두에게 일괄 적용해 줘. 새 요소를 넣을 때마다 최소 두 가지 기존 규칙과 맞물리게 만들고, 재미있는 창의적 해법을 억지로 막지 마."
+      },
+      "genres": ["adventure", "sandbox", "immersive-sim", "roguelike", "puzzle"],
+      "codeRecipes": {
+        "godot": "# Chemistry table: element A acting on element B -> resulting state\nconst REACTIONS := {\n\t[\"fire\", \"grass\"]: \"burning_updraft\",\n\t[\"wind\", \"burning_updraft\"]: \"spread_fire\",\n\t[\"water\", \"burning_updraft\"]: \"steam\"\n}",
+        "unity": "static readonly Dictionary<(Elem, Elem), Effect> Reactions = new() {\n    [(Elem.Fire, Elem.Grass)] = Effect.BurningUpdraft,\n    [(Elem.Water, Elem.Fire)] = Effect.Steam\n};",
+        "typescript": "export const CHEMISTRY = [\n  { source: 'fire', target: 'grass', result: 'updraft' },\n  { source: 'wind', target: 'fire', result: 'spread' },\n  { source: 'water', target: 'fire', result: 'extinguish' }\n] as const;"
+      },
+      "auditRules": {
+        "positive": ["chemistry|interaction_matrix|reactions|element_rule|spread_fire|updraft|systemic"],
+        "smell": ["only_intended_solution|hardcoded_puzzle_id"]
+      }
+    }
+  ]
+}

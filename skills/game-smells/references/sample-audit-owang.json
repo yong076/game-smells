@@ -1,0 +1,487 @@
+{
+  "meta": {
+    "repo": "owang",
+    "scannedFiles": 36,
+    "engine": "Godot (GDScript)",
+    "genre": "puzzle",
+    "priorityTotal": 8,
+    "detectedPriority": 6,
+    "smellCount": 0,
+    "coveragePct": 75,
+    "note": "Static heuristic scan only. Verify every cited file:line manually and playtest for human feel."
+  },
+  "smells": [],
+  "missingPriority": [
+    {
+      "id": 7,
+      "slug": "hard-counters",
+      "title": "Hard Counters",
+      "titleKo": "상성 순환 (하드 카운터)",
+      "smellName": "Pre-Decided Matchup",
+      "smellNameKo": "상성 즉사전",
+      "category": "build-systems",
+      "priorityForGenre": true,
+      "status": "MISSING",
+      "positiveHits": [],
+      "smellHits": [],
+      "commonMistake": "Counters so strong that the fight is decided before it starts.",
+      "aiPrompt": "Create three visually distinct enemy/obstacle archetypes in a rock-paper-scissors counter loop (1.5x advantage, 0.7x disadvantage—never instant-win). Spawn mixed groups after the intro so no single tool solves every encounter."
+    },
+    {
+      "id": 15,
+      "slug": "the-surprise-reward",
+      "title": "The Surprise Reward",
+      "titleKo": "뜻밖의 대박 보상",
+      "smellName": "Empty or Paywalled Loot",
+      "smellNameKo": "빈 상자 · 사행성 함정",
+      "category": "discovery-comp",
+      "priorityForGenre": true,
+      "status": "MISSING",
+      "positiveHits": [],
+      "smellHits": [],
+      "commonMistake": "Selling the surprise for real money. That is gambling, not fun.",
+      "aiPrompt": "Make earned gameplay chests always grant at least a small reward (never empty), roll a ~5% jackpot chance, and guarantee a jackpot via a 30-chest pity counter. Add a 2-second suspense reveal (skippable after 1st time). Never lock random chests behind real-money purchases."
+    }
+  ],
+  "findings": [
+    {
+      "id": 1,
+      "slug": "risk-and-reward",
+      "title": "Risk and Reward",
+      "titleKo": "리스크와 보상",
+      "smellName": "Dead Safe Route",
+      "smellNameKo": "무의미한 안전 경로",
+      "category": "risk-tension",
+      "priorityForGenre": false,
+      "status": "OPTIONAL",
+      "positiveHits": [],
+      "smellHits": [],
+      "commonMistake": "Paying so much for the risk that the safe route is never worth taking.",
+      "aiPrompt": "Add a risky route beside every safe one. It should be faster and hold about three times the reward. Make the danger visible before the player commits, and ensure the safe route still clears the stage."
+    },
+    {
+      "id": 2,
+      "slug": "press-your-luck",
+      "title": "Press Your Luck",
+      "titleKo": "한 번만 더 (욕심 베팅)",
+      "smellName": "Auto-Banked Tension",
+      "smellNameKo": "자동 정산된 긴장감",
+      "category": "risk-tension",
+      "priorityForGenre": true,
+      "status": "DETECTED",
+      "positiveHits": [
+        {
+          "file": "game/logic/economy.gd",
+          "line": 97,
+          "snippet": "var streak := 0"
+        },
+        {
+          "file": "game/logic/economy.gd",
+          "line": 104,
+          "snippet": "return mini(3, streak)"
+        },
+        {
+          "file": "game/logic/economy.gd",
+          "line": 115,
+          "snippet": "streak += 1"
+        },
+        {
+          "file": "game/logic/economy.gd",
+          "line": 171,
+          "snippet": "\"streak\":streak, \"gifts\":gifts, \"stock\":Array(stock)}"
+        }
+      ],
+      "smellHits": [],
+      "commonMistake": "Banking automatically. You just removed the decision.",
+      "aiPrompt": "Add an unbanked score pot that grows exponentially with every consecutive success (10, 20, 40, 80, 160). Let the player bank it manually at any moment with one button. If they fail before banking, wipe the entire unbanked pot."
+    },
+    {
+      "id": 3,
+      "slug": "the-combo-meter",
+      "title": "The Combo Meter",
+      "titleKo": "콤보 미터",
+      "smellName": "Single-Button Infinite",
+      "smellNameKo": "단타 무한 콤보",
+      "category": "skill-mastery",
+      "priorityForGenre": true,
+      "status": "DETECTED",
+      "positiveHits": [
+        {
+          "file": "game/ui/board.gd",
+          "line": 158,
+          "snippet": "src.pitch_scale=clampf(pitch,.94,1.07)"
+        }
+      ],
+      "smellHits": [],
+      "commonMistake": "Letting one repeated move keep the combo alive forever.",
+      "aiPrompt": "Add a combo meter with a 2.0s decay timer. Each hit raises the multiplier, refills the timer, scales UI size/color, and raises hit SFX pitch by +1 semitone (capped). Prevent spamming the exact same move from granting full timer refills."
+    },
+    {
+      "id": 4,
+      "slug": "perfect-timing",
+      "title": "Perfect Timing",
+      "titleKo": "퍼펙트 타이밍",
+      "smellName": "Invisible Window",
+      "smellNameKo": "보이지 않는 판정",
+      "category": "skill-mastery",
+      "priorityForGenre": false,
+      "status": "OPTIONAL",
+      "positiveHits": [],
+      "smellHits": [],
+      "commonMistake": "Hiding the cue. Players can't time what they can't see or hear.",
+      "aiPrompt": "Add a 100ms Perfect timing window inside a wider 320ms Good window on the primary action. Always show a clear visual/audio convergence cue before the window. Perfect triggers 3x effect, brief flash/hitstop, and a distinct chime."
+    },
+    {
+      "id": 5,
+      "slug": "pick-one-of-three",
+      "title": "Pick One of Three",
+      "titleKo": "셋 중 하나 선택",
+      "smellName": "Illusion of Choice",
+      "smellNameKo": "답정너 선택지",
+      "category": "build-systems",
+      "priorityForGenre": false,
+      "status": "DETECTED",
+      "positiveHits": [
+        {
+          "file": "game/ui/study.gd",
+          "line": 27,
+          "snippet": "var draft:=NO_PREVIEW"
+        },
+        {
+          "file": "game/ui/study.gd",
+          "line": 73,
+          "snippet": "draft=NO_PREVIEW"
+        },
+        {
+          "file": "game/ui/study.gd",
+          "line": 143,
+          "snippet": "draft=chamber.pieces[index]"
+        },
+        {
+          "file": "game/ui/study.gd",
+          "line": 146,
+          "snippet": "draft=_suggest(kind,turn,index)"
+        }
+      ],
+      "smellHits": [],
+      "commonMistake": "One option that is always the best. Then it isn't a choice.",
+      "aiPrompt": "After each level/wave, pause gameplay and present 3 randomized upgrades from distinct categories (never 3 of the same type). Prefer behavior-changing modifiers over flat stat bumps, let the player keep 1, and discard the other 2."
+    },
+    {
+      "id": 6,
+      "slug": "synergy",
+      "title": "Synergy",
+      "titleKo": "시너지 (곱연산 폭발)",
+      "smellName": "Fun-Policed Math",
+      "smellNameKo": "재미가 거세된 밸런스",
+      "category": "build-systems",
+      "priorityForGenre": true,
+      "status": "DETECTED",
+      "positiveHits": [
+        {
+          "file": "game/logic/game.gd",
+          "line": 634,
+          "snippet": "func pair_hits(a: int, b: int, flights: Dictionary[int, int] = {},"
+        },
+        {
+          "file": "game/logic/game.gd",
+          "line": 992,
+          "snippet": "_add_all(hits, _spirit_hits(a) if spirit else pair_hits(a, b, wave.flights, runs))"
+        },
+        {
+          "file": "game/logic/game.gd",
+          "line": 1070,
+          "snippet": "value = weight(pair_hits(a, b, {}, matches()))"
+        }
+      ],
+      "smellHits": [],
+      "commonMistake": "Balancing until nothing is ever overpowered.",
+      "aiPrompt": "Give every upgrade/item 1-2 explicit tags (e.g. fire, oil, frost, gold, crit). Ensure at least one third of upgrades react to other tags with multiplicative bonuses (2x-4x) rather than flat additions so players can craft explosive combos."
+    },
+    {
+      "id": 7,
+      "slug": "hard-counters",
+      "title": "Hard Counters",
+      "titleKo": "상성 순환 (하드 카운터)",
+      "smellName": "Pre-Decided Matchup",
+      "smellNameKo": "상성 즉사전",
+      "category": "build-systems",
+      "priorityForGenre": true,
+      "status": "MISSING",
+      "positiveHits": [],
+      "smellHits": [],
+      "commonMistake": "Counters so strong that the fight is decided before it starts.",
+      "aiPrompt": "Create three visually distinct enemy/obstacle archetypes in a rock-paper-scissors counter loop (1.5x advantage, 0.7x disadvantage—never instant-win). Spawn mixed groups after the intro so no single tool solves every encounter."
+    },
+    {
+      "id": 8,
+      "slug": "one-resource-two-uses",
+      "title": "One Resource, Two Uses",
+      "titleKo": "하나의 자원, 두 가지 쓰임",
+      "smellName": "AFK Regen Exploit",
+      "smellNameKo": "숨어서 회복하기",
+      "category": "risk-tension",
+      "priorityForGenre": false,
+      "status": "DETECTED",
+      "positiveHits": [
+        {
+          "file": "game/logic/game.gd",
+          "line": 9,
+          "snippet": "const CHARGE_MAX := 55"
+        },
+        {
+          "file": "game/logic/game.gd",
+          "line": 59,
+          "snippet": "var charge_max := CHARGE_MAX"
+        },
+        {
+          "file": "game/logic/game.gd",
+          "line": 82,
+          "snippet": "return moves == 0 and charge < charge_max and not won"
+        },
+        {
+          "file": "game/logic/game.gd",
+          "line": 85,
+          "snippet": "return won or (moves == 0 and charge < charge_max)"
+        }
+      ],
+      "smellHits": [],
+      "commonMistake": "Refilling it for free over time. Players will just hide and wait.",
+      "aiPrompt": "Merge healing and special attacks onto a single scarce energy bar (capacity ~1.3x of one cast so players must choose). Refill energy strictly via active hits/matches—set passive time regeneration to 0."
+    },
+    {
+      "id": 9,
+      "slug": "telegraphed-danger",
+      "title": "Telegraphed Danger",
+      "titleKo": "예고된 위험 (전조 설계)",
+      "smellName": "Unreadable Ambush",
+      "smellNameKo": "예고 없는 억까",
+      "category": "skill-mastery",
+      "priorityForGenre": false,
+      "status": "DETECTED",
+      "positiveHits": [
+        {
+          "file": "game/logic/game.gd",
+          "line": 92,
+          "snippet": "var next_wind: int:"
+        },
+        {
+          "file": "game/ui/round.gd",
+          "line": 81,
+          "snippet": "var following:=g.wind if active and not strike and used_tool<0 and line_pair.y>=0 else g.next_wind"
+        }
+      ],
+      "smellHits": [],
+      "commonMistake": "Using the same wind-up for two different attacks too early.",
+      "aiPrompt": "Give every enemy attack or hazard a 3-phase state machine: a distinct 0.6s wind-up (unique silhouette + audio cue), a fast 0.1s active strike, and a 0.8s punishable recovery opening. Never reuse identical wind-ups for opposite dodges early."
+    },
+    {
+      "id": 10,
+      "slug": "the-power-spike",
+      "title": "The Power Spike",
+      "titleKo": "파워 스파이크 (역전 폭주)",
+      "smellName": "Permanent God Mode",
+      "smellNameKo": "상시 무적 피로",
+      "category": "skill-mastery",
+      "priorityForGenre": false,
+      "status": "OPTIONAL",
+      "positiveHits": [],
+      "smellHits": [],
+      "commonMistake": "Handing it out so often that strong becomes normal.",
+      "aiPrompt": "Add a rare power spike (<=15% uptime) lasting 10 seconds that flips enemy AI from chase to flee, switches music tempo, and flashes a clear warning during the final 3 seconds before reverting."
+    },
+    {
+      "id": 11,
+      "slug": "the-comeback",
+      "title": "The Comeback",
+      "titleKo": "역전의 기회 (컴백 보정)",
+      "smellName": "Invisible Rubber-Band",
+      "smellNameKo": "몰래 브레이크 밟기",
+      "category": "pacing-loop",
+      "priorityForGenre": false,
+      "status": "OPTIONAL",
+      "positiveHits": [],
+      "smellHits": [],
+      "commonMistake": "Slowing the leader for no visible reason. It feels like cheating.",
+      "aiPrompt": "Scale item/drop weights by gap to the leader (distance or score delta), fading smoothly to neutral once within 10%. Give high-impact tools that still require skill, and never secretly throttle the leader's speed."
+    },
+    {
+      "id": 12,
+      "slug": "the-closing-space",
+      "title": "The Closing Space",
+      "titleKo": "좁혀지는 안전 구역",
+      "smellName": "Unwinnable Storm",
+      "smellNameKo": "플레이어보다 빠른 자기장",
+      "category": "pacing-loop",
+      "priorityForGenre": false,
+      "status": "OPTIONAL",
+      "positiveHits": [],
+      "smellHits": [],
+      "commonMistake": "Closing so fast that players die to the zone and not to each other.",
+      "aiPrompt": "Implement a 5-step shrinking safe zone. Announce the next circle on the map 30s before moving, keep shrink speed slower than player movement speed, and ramp outside-zone damage per phase."
+    },
+    {
+      "id": 13,
+      "slug": "so-close",
+      "title": "So Close",
+      "titleKo": "아, 진짜 아깝다 (니어 미스)",
+      "smellName": "Rigged Near-Miss",
+      "smellNameKo": "조작된 아까움",
+      "category": "pacing-loop",
+      "priorityForGenre": true,
+      "status": "DETECTED",
+      "positiveHits": [
+        {
+          "file": "game/engine/funnel.gd",
+          "line": 6,
+          "snippet": "const FIELDS := [\"attempts\",\"clears\",\"out_of_moves\",\"near_miss_1_to_3\",\"rescues_offered\","
+        },
+        {
+          "file": "game/logic/profile.gd",
+          "line": 309,
+          "snippet": "_event(\"near_miss_1_to_3\")"
+        },
+        {
+          "file": "game/ui/market.gd",
+          "line": 708,
+          "snippet": "var fields:=[\"attempts\",\"clears\",\"out_of_moves\",\"near_miss_1_to_3\",\"rescues_offered\",\"rescues_taken\",\"give_ups"
+        }
+      ],
+      "smellHits": [],
+      "commonMistake": "Faking the near miss. Players notice, and they stop trusting you.",
+      "aiPrompt": "On the lose/out-of-moves screen, render one clean, strictly truthful progress bar showing where the attempt ended, a marker for the player's personal best on this stage, and place the primary Retry/Continue button directly underneath."
+    },
+    {
+      "id": 14,
+      "slug": "instant-retry",
+      "title": "Instant Retry",
+      "titleKo": "1초 미만 즉시 재도전",
+      "smellName": "Menu Purgatory",
+      "smellNameKo": "재도전 메뉴 지옥",
+      "category": "pacing-loop",
+      "priorityForGenre": true,
+      "status": "DETECTED",
+      "positiveHits": [
+        {
+          "file": "game/ui/board.gd",
+          "line": 182,
+          "snippet": "func reset_grid()->void:"
+        },
+        {
+          "file": "game/ui/garden.gd",
+          "line": 104,
+          "snippet": "reset_grid()"
+        },
+        {
+          "file": "game/ui/garden.gd",
+          "line": 115,
+          "snippet": "reset_grid()"
+        },
+        {
+          "file": "game/ui/garden.gd",
+          "line": 130,
+          "snippet": "reset_grid()"
+        }
+      ],
+      "smellHits": [],
+      "commonMistake": "A slow death animation that nobody can skip.",
+      "aiPrompt": "Make retry put the player back into live control in under 1 second with a single button press. Do not reload the scene from disk; reset positions, timers, and entities cleanly in memory, and allow skipping any death animation immediately."
+    },
+    {
+      "id": 15,
+      "slug": "the-surprise-reward",
+      "title": "The Surprise Reward",
+      "titleKo": "뜻밖의 대박 보상",
+      "smellName": "Empty or Paywalled Loot",
+      "smellNameKo": "빈 상자 · 사행성 함정",
+      "category": "discovery-comp",
+      "priorityForGenre": true,
+      "status": "MISSING",
+      "positiveHits": [],
+      "smellHits": [],
+      "commonMistake": "Selling the surprise for real money. That is gambling, not fun.",
+      "aiPrompt": "Make earned gameplay chests always grant at least a small reward (never empty), roll a ~5% jackpot chance, and guarantee a jackpot via a 30-chest pity counter. Add a 2-second suspense reveal (skippable after 1st time). Never lock random chests behind real-money purchases."
+    },
+    {
+      "id": 16,
+      "slug": "race-your-ghost",
+      "title": "Race Your Ghost",
+      "titleKo": "내 고스트와 경주하기",
+      "smellName": "Unreachable World Record",
+      "smellNameKo": "벽 느끼는 세계 기록",
+      "category": "discovery-comp",
+      "priorityForGenre": false,
+      "status": "OPTIONAL",
+      "positiveHits": [],
+      "smellHits": [],
+      "commonMistake": "Only offering the world record. Most players will never get near it.",
+      "aiPrompt": "Record the player's personal best run at 20Hz (position/rotation or turn-by-turn score curve) and replay it as a non-colliding translucent ghost (30% opacity) with a live time/score split indicator ('-0.4s ahead'). Default to Personal Best rather than World Record."
+    },
+    {
+      "id": 17,
+      "slug": "the-hidden-shortcut",
+      "title": "The Hidden Shortcut",
+      "titleKo": "숨겨진 지름길",
+      "smellName": "Developer-Only Secret",
+      "smellNameKo": "개발자만 아는 지름길",
+      "category": "discovery-comp",
+      "priorityForGenre": false,
+      "status": "OPTIONAL",
+      "positiveHits": [],
+      "smellHits": [],
+      "commonMistake": "Hiding it so well that nobody ever finds it.",
+      "aiPrompt": "Add one hidden shortcut per level signaled by a subtle environmental clue (wall crack, coin trail, or pattern hint). Require a bit of execution skill to take it, and ensure it saves a meaningful 10-15% of time or moves."
+    },
+    {
+      "id": 18,
+      "slug": "tension-and-release",
+      "title": "Tension and Release",
+      "titleKo": "긴장과 이완 (페이싱 곡선)",
+      "smellName": "Flatline Exhaustion",
+      "smellNameKo": "쉼 없는 소음",
+      "category": "risk-tension",
+      "priorityForGenre": true,
+      "status": "DETECTED",
+      "positiveHits": [
+        {
+          "file": "game/logic/levels.gd",
+          "line": 169,
+          "snippet": "# Deterministic sawtooth, with each new area independently playable."
+        }
+      ],
+      "smellHits": [],
+      "commonMistake": "Constant action. After five minutes it is only noise.",
+      "aiPrompt": "Structure level/campaign pacing as an escalating sawtooth curve (peaks and rest valleys). After every major spike/hard stage, give 20-30s of calm music with no enemies (or a breezy breather stage), and make each peak tougher than the previous."
+    },
+    {
+      "id": 19,
+      "slug": "tools-that-open-the-world",
+      "title": "Tools That Open the World",
+      "titleKo": "세계를 여는 도구 (메트로배니아)",
+      "smellName": "One-Door Rust Key",
+      "smellNameKo": "1회용 녹슨 열쇠",
+      "category": "discovery-comp",
+      "priorityForGenre": false,
+      "status": "OPTIONAL",
+      "positiveHits": [],
+      "smellHits": [],
+      "commonMistake": "A tool that works on one door and is never used again.",
+      "aiPrompt": "Place at least three visible but unreachable areas early in the progression. Later grant a versatile movement/gameplay tool (not a single-door key) that opens all three AND remains useful in regular combat/play, then route the player past one locked spot soon after."
+    },
+    {
+      "id": 20,
+      "slug": "systems-that-collide",
+      "title": "Systems That Collide",
+      "titleKo": "충돌하는 시스템 (창발성)",
+      "smellName": "Scripted Rails",
+      "smellNameKo": "창의성 차단 벽",
+      "category": "build-systems",
+      "priorityForGenre": false,
+      "status": "OPTIONAL",
+      "positiveHits": [],
+      "smellHits": [],
+      "commonMistake": "Blocking every clever solution so only yours works.",
+      "aiPrompt": "Define a universal interaction matrix across elements (e.g., fire burns grass, wind spreads fire and creates updrafts, water extinguishes fire and conducts electricity) applied globally to props, enemies, and the player. Ensure every new system connects to at least two existing rules."
+    }
+  ]
+}
