@@ -1,20 +1,35 @@
 server {
     listen 127.0.0.1:8148;
-    server_name gamesmells.trappist.app;
+    listen 192.168.0.251:8148;
+    server_name gamesmells.trappist.app _;
+    server_tokens off;
 
-    root /home/yong076/apps/game-smells/current;
+    root /srv/game-smells/current;
     index index.html;
 
+    access_log /var/log/nginx/game-smells.access.log;
+    error_log  /var/log/nginx/game-smells.error.log warn;
+
+    add_header X-Served-By Starship always;
     add_header X-Content-Type-Options nosniff always;
     add_header Referrer-Policy strict-origin-when-cross-origin always;
     add_header X-Frame-Options SAMEORIGIN always;
 
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+    gzip_min_length 256;
+
     location /assets/ {
         expires 30d;
-        add_header Cache-Control "public, immutable";
+        add_header Cache-Control "public, max-age=2592000, immutable" always;
+        add_header X-Served-By Starship always;
+        add_header X-Content-Type-Options nosniff always;
     }
 
     location / {
+        add_header Cache-Control "no-cache" always;
+        add_header X-Served-By Starship always;
+        add_header X-Content-Type-Options nosniff always;
         try_files $uri $uri/ /index.html;
     }
 }

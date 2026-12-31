@@ -26,7 +26,7 @@ done
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 SHA="$(git -C "$ROOT_DIR" rev-parse --short HEAD 2>/dev/null || echo "dev")"
 VER="$(date +%y.%V.1)-${SHA}"
-REMOTE_BASE="/home/yong076/apps/${APP_NAME}"
+REMOTE_BASE="/srv/${APP_NAME}"
 RELEASE_DIR="${REMOTE_BASE}/releases/${VER}"
 
 echo "=== Starship Deploy Plan (${APP_NAME}) ==="
@@ -35,7 +35,7 @@ echo "  Action:        $([[ "$ROLLBACK" == true ]] && echo "ROLLBACK" || echo "D
 echo "  Target host:   ${STARSHIP_HOST}"
 echo "  Release path:  ${RELEASE_DIR}"
 echo "  Nginx port:    127.0.0.1:${PORT}"
-echo "  Public host:   https://${HOSTNAME_PUBLIC} (via Cloudflare Tunnel ingress)"
+echo "  Live URLs:     https://danielkim.app/game-smells/ (and https://${HOSTNAME_PUBLIC} once CF tunnel ingress added)"
 echo "  Rollback cmd:  ops/starship/deploy.sh --rollback --apply"
 
 if [[ "$APPLY" != true ]]; then
@@ -65,12 +65,20 @@ fi
 echo "Building site/dist..."
 (cd "$ROOT_DIR/site" && pnpm run build)
 
-echo "Uploading release ${VER} to ${STARSHIP_HOST}..."
-ssh "$STARSHIP_HOST" "mkdir -p ${RELEASE_DIR}"
+echo "Preparing ${RELEASE_DIR} on ${STARSHIP_HOST}..."
+ssh "$STARSHIP_HOST" "
+  set -euo pipefail
+  sudo mkdir -p ${REMOTE_BASE}/releases
+  sudo chown -R yong076:yong076 ${REMOTE_BASE}
+  sudo chmod 755 ${REMOTE_BASE} ${REMOTE_BASE}/releases
+  mkdir -p ${RELEASE_DIR}
+"
+
 rsync -az --delete "${ROOT_DIR}/site/dist/" "${STARSHIP_HOST}:${RELEASE_DIR}/"
 
 ssh "$STARSHIP_HOST" "
   set -euo pipefail
+  chmod -R a+rX ${RELEASE_DIR}
   if [[ -L ${REMOTE_BASE}/current ]]; then
     ln -sfn \"\$(readlink -f ${REMOTE_BASE}/current)\" ${REMOTE_BASE}/previous
   fi
