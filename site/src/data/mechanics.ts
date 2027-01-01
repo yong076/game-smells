@@ -4,6 +4,7 @@ import rawSkillMd from '@skills/SKILL.md?raw';
 import type { Catalog, SampleAuditReport } from '../types';
 
 export const catalog = rawCatalog as Catalog;
+export const MECHANIC_COUNT = catalog.mechanics.length;
 export const sampleAudit = rawSampleAudit as SampleAuditReport;
 export const skillMarkdown = rawSkillMd as string;
 

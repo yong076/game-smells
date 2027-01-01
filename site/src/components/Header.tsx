@@ -1,6 +1,6 @@
 import { BookOpen, Terminal, Layers, Github, Globe } from 'lucide-react';
 import type { Lang } from '../types';
-import { GITHUB_URL } from '../data/mechanics';
+import { catalog, GITHUB_URL, MECHANIC_COUNT } from '../data/mechanics';
 
 interface HeaderProps {
   lang: Lang;
@@ -17,14 +17,14 @@ export function Header({ lang, setLang }: HeaderProps) {
           </span>
           <span className="font-serif-editorial text-lg font-medium tracking-tight">Game Smells</span>
           <span className="hidden sm:inline text-xs font-mono-code text-[#78716C] border-l border-[#1C1917]/15 pl-2.5">
-            v1.0 · 20 patterns
+            v{catalog.meta.version} · {MECHANIC_COUNT} patterns
           </span>
         </a>
 
         <nav className="hidden md:flex items-center gap-6 text-sm text-[#57534E]">
           <a href="#catalog" className="inline-flex items-center gap-1.5 hover:text-[#1C1917] transition-colors">
             <BookOpen className="w-4 h-4" strokeWidth={1.5} />
-            {lang === 'ko' ? '20대 도감' : '20 Patterns'}
+            {lang === 'ko' ? `패턴 ${MECHANIC_COUNT}가지` : `${MECHANIC_COUNT} Patterns`}
           </a>
           <a href="#audit" className="inline-flex items-center gap-1.5 hover:text-[#1C1917] transition-colors">
             <Terminal className="w-4 h-4" strokeWidth={1.5} />

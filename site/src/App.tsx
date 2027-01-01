@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Search, AlertTriangle, CheckCircle2, ArrowUpRight, ExternalLink } from 'lucide-react';
 import type { Lang } from './types';
-import { catalog, GITHUB_URL } from './data/mechanics';
+import { catalog, GITHUB_URL, MECHANIC_COUNT } from './data/mechanics';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { DiagramSvg } from './components/DiagramSvg';
@@ -56,12 +56,12 @@ export default function App() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
               <div className="space-y-2 max-w-2xl">
                 <div className="text-xs font-mono-code text-[#B91C1C]">
-                  {lang === 'ko' ? '20대 게임 디자인 패턴 · 20대 게임 냄새 카탈로그' : 'Catalog of 20 Game Design Patterns & 20 Game Smells'}
+                  {lang === 'ko' ? `게임 디자인 패턴 ${MECHANIC_COUNT}가지 · 게임 냄새 ${MECHANIC_COUNT}가지` : `Catalog of ${MECHANIC_COUNT} Game Design Patterns & ${MECHANIC_COUNT} Game Smells`}
                 </div>
                 <h2 className="font-serif-editorial text-3xl font-medium text-[#1C1917]">
                   {lens === 'patterns'
                     ? (lang === 'ko' ? '카드를 눌러 라이브 실습과 코드 레시피를 여세요' : 'Open any pattern for a live micro-lab and code recipe')
-                    : (lang === 'ko' ? '게임을 조용히 망치는 20가지 게임 냄새(안티패턴)' : '20 Game Smells that quietly flatten retention and feel')}
+                    : (lang === 'ko' ? `게임을 조용히 망치는 ${MECHANIC_COUNT}가지 게임 냄새(안티패턴)` : `${MECHANIC_COUNT} Game Smells that quietly flatten retention and feel`)}
                 </h2>
               </div>
 
@@ -111,7 +111,7 @@ export default function App() {
                     : 'bg-white text-[#57534E] border-[#1C1917]/15 hover:text-[#1C1917]'
                 }`}
               >
-                {lang === 'ko' ? '전체 (20)' : 'All (20)'}
+                {lang === 'ko' ? `전체 (${MECHANIC_COUNT})` : `All (${MECHANIC_COUNT})`}
               </button>
               {catalog.meta.categories.map((cat) => {
                 const count = catalog.mechanics.filter((m) => m.category === cat.id).length;
@@ -132,7 +132,7 @@ export default function App() {
               })}
             </div>
 
-            {/* 20 Cards Grid */}
+            {/* Cards Grid */}
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {filtered.map((m) => (
                 <article
@@ -197,8 +197,9 @@ export default function App() {
               Game Smells · Open-Source Game Mechanics Field Manual & AI Skill
             </div>
             <p>{catalog.meta.attribution.note[lang]}</p>
+            {catalog.meta.additionalAttributions.map((a) => <p key={a.id}>{a.note[lang]}</p>)}
           </div>
-          <div className="flex items-center gap-4 shrink-0 font-mono-code">
+          <div className="flex flex-wrap items-center gap-4 sm:shrink-0 font-mono-code">
             <a
               href={catalog.meta.attribution.sourceUrl}
               target="_blank"
@@ -207,6 +208,17 @@ export default function App() {
             >
               @gognaa original <ExternalLink className="w-3 h-3" />
             </a>
+            {catalog.meta.additionalAttributions.map((a) => (
+              <a
+                key={a.id}
+                href={a.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 hover:text-[#1C1917]"
+              >
+                @{a.id}_ original <ExternalLink className="w-3 h-3" />
+              </a>
+            ))}
             <a
               href={GITHUB_URL}
               target="_blank"

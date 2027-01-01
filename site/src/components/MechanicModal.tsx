@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react';
-import { X, Copy, Check, AlertTriangle, CheckCircle2, Code2, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, Copy, Check, AlertTriangle, CheckCircle2, Code2, Sparkles, ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react';
 import type { Lang, Mechanic } from '../types';
+import { catalog, MECHANIC_COUNT } from '../data/mechanics';
 import { DiagramSvg } from './DiagramSvg';
 import { InteractiveLab } from './InteractiveLabs';
+
+/** Provenance suffixes come from the catalog in English. */
+const constantLabel = (text: string, lang: Lang) =>
+  lang === 'ko' ? text.replace('(source card)', '(원본 카드)').replace('(our suggested default)', '(우리 제안값)') : text;
 
 interface MechanicModalProps {
   mechanic: Mechanic | null;
@@ -27,14 +32,16 @@ export function MechanicModal({ mechanic, lang, onClose, onNavigate }: MechanicM
     if (!mechanic) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowRight') onNavigate(mechanic.id === 20 ? 1 : mechanic.id + 1);
-      if (e.key === 'ArrowLeft') onNavigate(mechanic.id === 1 ? 20 : mechanic.id - 1);
+      if (e.key === 'ArrowRight') onNavigate(mechanic.id === MECHANIC_COUNT ? 1 : mechanic.id + 1);
+      if (e.key === 'ArrowLeft') onNavigate(mechanic.id === 1 ? MECHANIC_COUNT : mechanic.id - 1);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [mechanic, onClose, onNavigate]);
 
   if (!mechanic) return null;
+
+  const attribution = (id?: string) => catalog.meta.additionalAttributions.find((a) => a.id === id);
 
   const copyText = async (text: string, setter: (v: boolean) => void) => {
     try {
@@ -61,20 +68,20 @@ export function MechanicModal({ mechanic, lang, onClose, onNavigate }: MechanicM
         {/* Top academic running head */}
         <div className="px-6 py-3.5 bg-[#F3EFE7] border-b border-[#1C1917]/12 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-xs font-mono-code text-[#57534E]">
-            <span>Game Mechanics That Make Games Fun</span>
-            <span>·</span>
-            <span className="tabular-nums font-medium text-[#1C1917]">{mechanic.id} of 20</span>
+            <span className="hidden sm:inline">{attribution(mechanic.source)?.series ?? 'Game Mechanics That Make Games Fun'}</span>
+            <span className="hidden sm:inline">·</span>
+            <span className="tabular-nums font-medium text-[#1C1917]">{mechanic.id} of {MECHANIC_COUNT}</span>
           </div>
           <div className="flex items-center gap-1.5">
             <button
-              onClick={() => onNavigate(mechanic.id === 1 ? 20 : mechanic.id - 1)}
+              onClick={() => onNavigate(mechanic.id === 1 ? MECHANIC_COUNT : mechanic.id - 1)}
               className="p-1.5 rounded-md border border-[#1C1917]/15 bg-white text-[#57534E] hover:text-[#1C1917] cursor-pointer"
               aria-label="Previous pattern"
             >
               <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
             </button>
             <button
-              onClick={() => onNavigate(mechanic.id === 20 ? 1 : mechanic.id + 1)}
+              onClick={() => onNavigate(mechanic.id === MECHANIC_COUNT ? 1 : mechanic.id + 1)}
               className="p-1.5 rounded-md border border-[#1C1917]/15 bg-white text-[#57534E] hover:text-[#1C1917] cursor-pointer"
               aria-label="Next pattern"
             >
@@ -100,6 +107,13 @@ export function MechanicModal({ mechanic, lang, onClose, onNavigate }: MechanicM
               {lang === 'ko' ? `대응 게임 냄새: ${mechanic.smellName.ko} (${mechanic.smellName.en})` : `Anti-pattern (Game Smell): ${mechanic.smellName.en}`}
             </div>
             <p className="text-base text-[#57534E] leading-relaxed">{mechanic.abstract[lang]}</p>
+            {mechanic.optIn && (
+              <p className="text-xs text-[#57534E]">
+                {lang === 'ko'
+                  ? '선택형 패턴입니다. 스캐너는 발견하면 알려 주지만, 추가하라고 추천하지는 않습니다.'
+                  : 'Opt-in pattern: the scanner reports it when found but never recommends adding it.'}
+              </p>
+            )}
           </div>
 
           {/* Two-column Figure + Interactive Lab */}
@@ -167,7 +181,7 @@ export function MechanicModal({ mechanic, lang, onClose, onNavigate }: MechanicM
                   {mechanic.keyConstants.map((c) => (
                     <li key={c} className="text-xs font-mono-code text-[#1C1917] flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#1C1917] shrink-0" />
-                      {c}
+                      {constantLabel(c, lang)}
                     </li>
                   ))}
                 </ul>
@@ -181,12 +195,58 @@ export function MechanicModal({ mechanic, lang, onClose, onNavigate }: MechanicM
                 <p className="text-xs text-[#1C1917] leading-relaxed">{mechanic.commonMistake[lang]}</p>
               </div>
 
+              {mechanic.ethicsGuard && (
+                <div className="p-4 rounded-xl bg-[#166534]/5 border border-[#166534]/25 space-y-1.5">
+                  <div className="text-xs text-[#166534] font-medium inline-flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    {lang === 'ko' ? '다크 패턴 방지 원칙' : 'Anti-dark-pattern guard'}
+                  </div>
+                  <p className="text-xs text-[#1C1917] leading-relaxed">{mechanic.ethicsGuard[lang]}</p>
+                </div>
+              )}
+
               <div className="text-xs text-[#57534E] px-1">
                 <strong className="text-[#1C1917] font-medium">{lang === 'ko' ? '대표 사례 · ' : 'Seen in · '}{mechanic.seenIn.game}:</strong>{' '}
                 {mechanic.seenIn[lang]}
               </div>
             </div>
           </div>
+
+          {/* Variants merged from later source series */}
+          {mechanic.variants?.map((v) => (
+            <div key={`${v.source}-${v.card.n}`} className="p-5 rounded-xl bg-white border border-[#1C1917]/12 space-y-3">
+              <h3 className="font-serif-editorial text-lg font-medium text-[#1C1917]">
+                {lang === 'ko' ? `변형 사례 · ${v.game}` : `Variant · ${v.game}`}
+              </h3>
+              <p className="text-sm text-[#57534E] leading-relaxed">{v.text[lang]}</p>
+              <ul className="space-y-1.5">
+                {v.constants.map((c) => (
+                  <li key={c} className="text-xs font-mono-code text-[#1C1917]">{constantLabel(c, lang)}</li>
+                ))}
+              </ul>
+              {v.ethicsGuard && (
+                <p className="text-xs text-[#1C1917] leading-relaxed">
+                  <strong className="text-[#166534] font-medium">{lang === 'ko' ? '다크 패턴 방지 · ' : 'Guard · '}</strong>
+                  {v.ethicsGuard[lang]}
+                </p>
+              )}
+              <a href={attribution(v.source)?.sourceUrl} target="_blank" rel="noreferrer" className="inline-block text-xs text-[#57534E] underline hover:text-[#1C1917]">
+                {lang === 'ko' ? '출처: ' : 'Source: '}{attribution(v.source)?.author}, “{v.card.title}”
+              </a>
+            </div>
+          ))}
+
+          {mechanic.source && (
+            <p className="text-xs text-[#57534E]">
+              {lang === 'ko' ? '영감: ' : 'Inspired by '}
+              <a href={attribution(mechanic.source)?.sourceUrl} target="_blank" rel="noreferrer" className="underline hover:text-[#1C1917]">
+                {attribution(mechanic.source)?.author}, “{mechanic.sourceCard?.title}”
+              </a>
+              {lang === 'ko'
+                ? '. (원본 카드)는 카드에 적힌 수치, (우리 제안값)은 우리가 제안하는 시작값이며 해당 게임의 실제 수치가 아닙니다.'
+                : '. Values marked (source card) come from the original; the rest are our starting points, not facts about the named game.'}
+            </p>
+          )}
 
           {/* Listing: Paste into your AI */}
           <div className="academic-rule py-4 space-y-2.5">

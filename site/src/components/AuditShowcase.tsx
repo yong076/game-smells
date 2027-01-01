@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Terminal, CheckCircle2, AlertTriangle, CircleDashed, Copy, Check } from 'lucide-react';
 import type { Lang } from '../types';
-import { sampleAudit } from '../data/mechanics';
+import { MECHANIC_COUNT, sampleAudit } from '../data/mechanics';
 
 interface AuditShowcaseProps {
   lang: Lang;
@@ -55,7 +55,7 @@ export function AuditShowcase({ lang, onSelectMechanic }: AuditShowcaseProps) {
               onClick={() => setFilter('all')}
               className={`px-3 py-1.5 rounded-md font-medium cursor-pointer ${filter === 'all' ? 'bg-[#1C1917] text-white' : 'text-[#57534E]'}`}
             >
-              {lang === 'ko' ? '전체 20개' : 'All 20'}
+              {lang === 'ko' ? `전체 ${MECHANIC_COUNT}개` : `All ${MECHANIC_COUNT}`}
             </button>
           </div>
         </div>
