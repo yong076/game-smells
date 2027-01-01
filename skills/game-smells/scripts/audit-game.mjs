@@ -2,10 +2,10 @@
 /**
  * Game Smells — Zero-Dependency Static Mechanics & Anti-Pattern Auditor
  * Scans any game codebase (Godot, Unity, JS/TS, Flutter, Rust, Unreal, Lua)
- * against the 20 core fun mechanics and 20 Game Smells in references/catalog.json.
+ * against every mechanic and Game Smell in references/catalog.json.
  *
  * Usage:
- *   node skills/game-smells/scripts/audit-game.mjs <repo-path> [--genre puzzle|action|roguelike|platformer|racing|survivors|strategy|all] [--format md|json]
+ *   node skills/game-smells/scripts/audit-game.mjs <repo-path> [--genre puzzle|action|roguelike|platformer|racing|survivors|strategy|casual|all] [--format md|json]
  *   node skills/game-smells/scripts/audit-game.mjs --self-test
  */
 
@@ -28,16 +28,22 @@ const IGNORE_DIRS = new Set([
   "test", "tests", "__tests__", "e2e", "tool", "tools", "art", "fixtures"
 ]);
 
+// Mechanics flagged `optIn` in the catalog (hearts, raids, rotating shops, paid
+// tracks) are never listed here: the scanner reports them but never recommends them.
 const GENRE_PRIORITY = {
-  puzzle: [2, 3, 6, 7, 13, 14, 15, 18],
+  puzzle: [2, 3, 6, 7, 13, 14, 15, 18, 21, 24, 26],
   action: [1, 3, 4, 8, 9, 10, 14, 18],
-  roguelike: [1, 2, 5, 6, 8, 9, 14, 15, 18, 20],
-  platformer: [1, 4, 9, 13, 14, 16, 17, 19],
-  racing: [1, 2, 11, 14, 16, 17],
-  survivors: [3, 5, 6, 10, 12, 14, 15, 18],
-  strategy: [1, 5, 6, 7, 8, 11, 18, 20],
-  all: Array.from({ length: 20 }, (_, i) => i + 1)
+  roguelike: [1, 2, 5, 6, 8, 9, 14, 15, 18, 20, 26],
+  platformer: [1, 4, 9, 13, 14, 16, 17, 19, 30],
+  racing: [1, 2, 11, 14, 16, 17, 30],
+  survivors: [3, 5, 6, 10, 12, 14, 15, 18, 26],
+  strategy: [1, 5, 6, 7, 8, 11, 18, 20, 23, 29],
+  casual: [13, 14, 15, 21, 23, 24, 26, 29, 30, 31]
 };
+
+function priorityIdsFor(genre, catalog) {
+  return new Set(GENRE_PRIORITY[genre] ?? catalog.mechanics.filter((m) => !m.optIn).map((m) => m.id));
+}
 
 function loadCatalog() {
   return JSON.parse(fs.readFileSync(CATALOG_PATH, "utf8"));
@@ -46,12 +52,16 @@ function loadCatalog() {
 function selfTest() {
   const catalog = loadCatalog();
   const errors = [];
-  if (!Array.isArray(catalog.mechanics) || catalog.mechanics.length !== 20) {
-    errors.push(`Expected 20 mechanics, found ${catalog.mechanics?.length}`);
+  if (!Array.isArray(catalog.mechanics) || catalog.mechanics.length === 0) {
+    errors.push("catalog.mechanics is missing or empty");
   }
+  (catalog.mechanics ?? []).forEach((m, i) => {
+    if (m.id !== i + 1) errors.push(`Ids must run 1..n in order: position ${i + 1} has id ${m.id}`);
+  });
   const ids = new Set();
   const slugs = new Set();
   const catIds = new Set((catalog.meta?.categories ?? []).map((c) => c.id));
+  const sourceIds = new Set((catalog.meta?.additionalAttributions ?? []).map((a) => a.id));
   for (const m of catalog.mechanics ?? []) {
     if (ids.has(m.id)) errors.push(`Duplicate id: ${m.id}`);
     ids.add(m.id);
@@ -69,12 +79,36 @@ function selfTest() {
     for (const eng of ["godot", "unity", "typescript"]) {
       if (!m.codeRecipes?.[eng]) errors.push(`Missing ${eng} recipe on #${m.id}`);
     }
+    if (m.category === "retention-social" && (!m.ethicsGuard?.en || !m.ethicsGuard?.ko)) {
+      errors.push(`Missing ethicsGuard on retention mechanic #${m.id}`);
+    }
+    for (const src of [m.source, ...(m.variants ?? []).map((v) => v.source)].filter(Boolean)) {
+      if (!sourceIds.has(src)) errors.push(`Unknown source "${src}" on #${m.id}`);
+    }
+    for (const v of m.variants ?? []) {
+      if (!v.text?.en || !v.text?.ko || !v.game || !v.card?.n) errors.push(`Incomplete variant on #${m.id}`);
+    }
     for (const p of [...(m.auditRules?.positive ?? []), ...(m.auditRules?.smell ?? [])]) {
       try {
         new RegExp(p, "i");
       } catch (e) {
         errors.push(`Invalid regex on #${m.id}: ${p} (${e.message})`);
       }
+    }
+    // Our own retention recipes must be detected and must not trip their smell.
+    if (m.source) {
+      for (const [eng, code] of Object.entries(m.codeRecipes ?? {})) {
+        const file = [{ rel: eng, lines: code.split("\n") }];
+        if (findMatches(file, m.auditRules.positive, 1).length === 0) errors.push(`Recipe not detected: #${m.id} ${eng}`);
+        if (findMatches(file, m.auditRules.smell, 1).length > 0) errors.push(`Recipe trips its own smell: #${m.id} ${eng}`);
+      }
+    }
+  }
+  for (const [genre, list] of Object.entries(GENRE_PRIORITY)) {
+    for (const id of list) {
+      const m = (catalog.mechanics ?? []).find((x) => x.id === id);
+      if (!m) errors.push(`Genre ${genre} lists unknown mechanic #${id}`);
+      else if (m.optIn) errors.push(`Genre ${genre} recommends opt-in mechanic #${id}`);
     }
   }
   if (errors.length > 0) {
@@ -203,7 +237,7 @@ function runAudit(targetPath, opts) {
 
   const engine = detectEngine(absRoot, files);
   const genre = opts.genre || inferGenre(fileContents);
-  const priorityIds = new Set(GENRE_PRIORITY[genre] ?? GENRE_PRIORITY.all);
+  const priorityIds = priorityIdsFor(genre, catalog);
 
   const findings = catalog.mechanics.map((m) => {
     const positiveHits = findMatches(fileContents, m.auditRules.positive, 4);
@@ -230,11 +264,13 @@ function runAudit(targetPath, opts) {
       smellNameKo: m.smellName.ko,
       category: m.category,
       priorityForGenre: isPriority,
+      optIn: Boolean(m.optIn),
       status,
       positiveHits,
       smellHits,
       commonMistake: m.commonMistake.en,
-      aiPrompt: m.aiPrompt.en
+      aiPrompt: m.aiPrompt.en,
+      ...(m.ethicsGuard ? { ethicsGuard: m.ethicsGuard.en } : {})
     };
   });
 
@@ -285,6 +321,7 @@ function formatMarkdown(report) {
         lines.push(`  - Evidence: \`${h.file}:${h.line}\` — \`${h.snippet}\``);
       }
       lines.push(`  - Fix prompt: "${s.aiPrompt}"`);
+      if (s.ethicsGuard) lines.push(`  - Guard: ${s.ethicsGuard}`);
     }
   }
   lines.push("");
@@ -296,11 +333,12 @@ function formatMarkdown(report) {
     for (const m of missingPriority.slice(0, 5)) {
       lines.push(`- **#${m.id} ${m.title}** (${m.titleKo}) — Risk if omitted: ${m.smellName}`);
       lines.push(`  - AI Prompt: "${m.aiPrompt}"`);
+      if (m.ethicsGuard) lines.push(`  - Guard: ${m.ethicsGuard}`);
     }
   }
   lines.push("");
 
-  lines.push("## 3. Full 20-Mechanic Scorecard");
+  lines.push(`## 3. Full ${findings.length}-Mechanic Scorecard`);
   lines.push("| # | Mechanic | Priority | Status | First Code Signal |");
   lines.push("|---|---|---|---|---|");
   for (const f of findings) {
@@ -309,7 +347,7 @@ function formatMarkdown(report) {
       : f.positiveHits[0]
         ? `\`${f.positiveHits[0].file}:${f.positiveHits[0].line}\``
         : "—";
-    lines.push(`| ${f.id} | ${f.title} | ${f.priorityForGenre ? "Core" : "Optional"} | **${f.status}** | ${sig} |`);
+    lines.push(`| ${f.id} | ${f.title} | ${f.priorityForGenre ? "Core" : f.optIn ? "Opt-in" : "Optional"} | **${f.status}** | ${sig} |`);
   }
   return lines.join("\n");
 }
@@ -317,7 +355,7 @@ function formatMarkdown(report) {
 function main() {
   const args = process.argv.slice(2);
   if (args.length === 0 || args.includes("--help") || args.includes("-h")) {
-    console.log("Usage: node audit-game.mjs <repo-path> [--genre puzzle|action|roguelike|platformer|racing|survivors|strategy|all] [--format md|json]");
+    console.log("Usage: node audit-game.mjs <repo-path> [--genre puzzle|action|roguelike|platformer|racing|survivors|strategy|casual|all] [--format md|json]");
     console.log("       node audit-game.mjs --self-test");
     process.exit(0);
   }

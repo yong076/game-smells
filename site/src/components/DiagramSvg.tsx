@@ -355,6 +355,186 @@ export function DiagramSvg({ id, className = 'w-full h-32' }: DiagramProps) {
           <line x1="176" y1="96" x2="224" y2="77" stroke={crimson} strokeWidth="1.6" />
         </>
       )}
+
+      {id === 21 && (
+        <>
+          {/* The Win Streak */}
+          {[0, 1, 2, 3].map((i) => (
+            <rect key={i} x={50 + i * 46} y={88 - i * 18} width="34" height={12 + i * 18} fill={i === 3 ? softCrimson : softStone} stroke={i === 3 ? crimson : ink} strokeWidth="1.5" />
+          ))}
+          <line x1="36" y1="100" x2="290" y2="100" stroke={ink} strokeWidth="1.5" />
+          <path d="M228 40 Q 258 42 262 90" stroke={crimson} strokeWidth="1.6" strokeDasharray="4 3" />
+          <polygon points="262,97 257,88 267,88" fill={crimson} />
+          <text x="128" y="118" textAnchor="middle" fill={muted} fontSize="10">+0 → +3 boosters</text>
+          <text x="262" y="118" textAnchor="middle" fill={crimson} fontSize="10" fontWeight="600">1 loss</text>
+        </>
+      )}
+
+      {id === 22 && (
+        <>
+          {/* Stop Them Early */}
+          {[0, 1, 2, 3, 4].map((i) => (
+            <path key={i} d={`M${46 + i * 30} 66 l-10 -11 a6 6 0 0 1 10 -7 a6 6 0 0 1 10 7 z`} fill={i === 0 ? crimson : 'none'} stroke={i === 0 ? crimson : muted} strokeWidth="1.5" />
+          ))}
+          <line x1="190" y1="58" x2="212" y2="58" stroke={ink} strokeWidth="1.5" />
+          <polygon points="220,58 211,53 211,63" fill={ink} />
+          <rect x="228" y="42" width="66" height="32" rx="4" stroke={ink} strokeWidth="1.5" fill="#FFFFFF" />
+          <text x="261" y="62" textAnchor="middle" fill={ink} fontSize="12" fontFamily="monospace">+1 20:30</text>
+          <text x="106" y="96" textAnchor="middle" fill={crimson} fontSize="10" fontWeight="600">Losses only</text>
+          <text x="261" y="96" textAnchor="middle" fill={muted} fontSize="10">Exact time</text>
+        </>
+      )}
+
+      {id === 23 && (
+        <>
+          {/* Come Back Later */}
+          <line x1="70" y1="20" x2="70" y2="106" stroke={ink} strokeWidth="1.5" />
+          {[{ y: 26, w: 26, l: '2 min' }, { y: 54, w: 78, l: '20 min' }, { y: 82, w: 170, l: '8 h' }].map((r, i) => (
+            <g key={r.l}>
+              <rect x="70" y={r.y} width={r.w} height="18" fill={i === 2 ? softCrimson : softStone} stroke={i === 2 ? crimson : ink} strokeWidth="1.5" />
+              <text x="62" y={r.y + 13} textAnchor="end" fill={i === 2 ? crimson : ink} fontSize="10">{r.l}</text>
+            </g>
+          ))}
+          <text x="248" y="95" fill={crimson} fontSize="10" fontWeight="600">Waiting</text>
+          <text x="248" y="107" fill={muted} fontSize="9">for you</text>
+        </>
+      )}
+
+      {id === 24 && (
+        <>
+          {/* The Daily Streak */}
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <g key={i}>
+              <rect x={34 + i * 37} y="42" width="28" height="28" rx="4" fill={i === 4 ? softCrimson : softStone} stroke={i === 4 ? crimson : ink} strokeWidth="1.5" strokeDasharray={i === 4 ? '4 3' : undefined} />
+              {i !== 4 && <polyline points={`${41 + i * 37},56 ${46 + i * 37},62 ${56 + i * 37},50`} stroke={ink} strokeWidth="1.8" />}
+            </g>
+          ))}
+          <text x="196" y="60" textAnchor="middle" fill={crimson} fontSize="9" fontWeight="600">rest</text>
+          <text x="48" y="90" textAnchor="middle" fill={muted} fontSize="10">Day 43</text>
+          <text x="270" y="90" textAnchor="middle" fill={ink} fontSize="10" fontWeight="600">Day 48</text>
+        </>
+      )}
+
+      {id === 25 && (
+        <>
+          {/* Revenge */}
+          <circle cx="52" cy="62" r="14" fill={softStone} stroke={ink} strokeWidth="1.5" />
+          <text x="52" y="66" textAnchor="middle" fill={ink} fontSize="10">Ana</text>
+          <line x1="72" y1="62" x2="128" y2="62" stroke={crimson} strokeWidth="1.8" />
+          <polygon points="136,62 127,57 127,67" fill={crimson} />
+          <rect x="142" y="38" width="38" height="48" fill={softCrimson} stroke={crimson} strokeWidth="1.5" />
+          <polyline points="162,38 155,54 168,64 158,86" stroke={crimson} strokeWidth="1.5" />
+          <rect x="212" y="48" width="80" height="28" rx="14" fill={crimson} />
+          <text x="252" y="66" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="600">Reply</text>
+          <path d="M252 42 Q 152 2 58 42" stroke={crimson} strokeWidth="1.5" strokeDasharray="4 3" />
+          <text x="161" y="104" textAnchor="middle" fill={muted} fontSize="10">-5% at most</text>
+        </>
+      )}
+
+      {id === 26 && (
+        <>
+          {/* The Empty Slot */}
+          {[0, 1, 2, 3, 4].map((i) => (
+            <g key={i}>
+              <rect x={28 + i * 54} y="34" width="46" height="46" rx="4" fill={i === 2 ? softCrimson : '#FFFFFF'} stroke={i === 2 ? crimson : i === 4 ? muted : ink} strokeWidth="1.5" />
+              {i < 4 && <circle cx={51 + i * 54} cy="57" r="12" fill={i === 2 ? crimson : ink} />}
+              {i < 4 && i !== 2 && <circle cx={55 + i * 54} cy="54" r="2.5" fill="#FFFFFF" />}
+            </g>
+          ))}
+          <text x="267" y="61" textAnchor="middle" fill={muted} fontSize="12" fontFamily="monospace">005</text>
+          <text x="159" y="98" textAnchor="middle" fill={crimson} fontSize="10" fontWeight="600">Seen once</text>
+          <text x="51" y="98" textAnchor="middle" fill={muted} fontSize="10">3 / 5</text>
+        </>
+      )}
+
+      {id === 27 && (
+        <>
+          {/* Gone Tomorrow */}
+          <rect x="44" y="28" width="66" height="54" rx="4" fill={softStone} stroke={ink} strokeWidth="1.5" />
+          <rect x="128" y="28" width="66" height="54" rx="4" fill={softCrimson} stroke={crimson} strokeWidth="1.5" />
+          <rect x="226" y="28" width="66" height="54" rx="4" fill="#FFFFFF" stroke={muted} strokeWidth="1.5" strokeDasharray="4 3" />
+          <circle cx="77" cy="55" r="12" stroke={ink} strokeWidth="1.5" />
+          <circle cx="161" cy="55" r="14" stroke={crimson} strokeWidth="1.5" />
+          <polyline points="161,46 161,55 168,59" stroke={crimson} strokeWidth="1.5" />
+          <line x1="200" y1="55" x2="213" y2="55" stroke={crimson} strokeWidth="1.6" />
+          <polygon points="221,55 212,50 212,60" fill={crimson} />
+          <text x="77" y="100" textAnchor="middle" fill={muted} fontSize="10">Always</text>
+          <text x="161" y="100" textAnchor="middle" fill={crimson} fontSize="10" fontWeight="600">05:12 left</text>
+          <text x="259" y="100" textAnchor="middle" fill={muted} fontSize="10">May return</text>
+        </>
+      )}
+
+      {id === 28 && (
+        <>
+          {/* The Prize Behind Glass */}
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <g key={i}>
+              <rect x={66 + i * 38} y="26" width="30" height="28" rx="3" fill={i < 4 ? softStone : '#FFFFFF'} stroke={i < 4 ? ink : muted} strokeWidth="1.5" />
+              <rect x={66 + i * 38} y="64" width="30" height="28" rx="3" fill={i < 4 ? softCrimson : '#FFFFFF'} stroke={i < 4 ? crimson : muted} strokeWidth="1.5" />
+              {i < 4 && <polyline points={`${74 + i * 38},40 ${79 + i * 38},46 ${89 + i * 38},34`} stroke={ink} strokeWidth="1.6" />}
+              {i < 4 && <rect x={76 + i * 38} y="77" width="10" height="8" fill={crimson} />}
+              {i < 4 && <path d={`M${78 + i * 38} 77 v-3 a3 3 0 0 1 6 0 v3`} stroke={crimson} strokeWidth="1.4" />}
+            </g>
+          ))}
+          <line x1="214" y1="16" x2="214" y2="100" stroke={ink} strokeWidth="1.5" strokeDasharray="4 3" />
+          <text x="56" y="44" textAnchor="end" fill={ink} fontSize="10">Free</text>
+          <text x="56" y="82" textAnchor="end" fill={crimson} fontSize="10">Paid</text>
+          <text x="214" y="114" textAnchor="middle" fill={muted} fontSize="10">One progress bar</text>
+        </>
+      )}
+
+      {id === 29 && (
+        <>
+          {/* Don't Let Them Down */}
+          {[0, 1, 2, 3, 4].map((i) => (
+            <g key={i}>
+              <circle cx={56 + i * 52} cy="28" r="9" fill={i === 4 ? 'none' : ink} stroke={i === 4 ? muted : ink} strokeWidth="1.5" strokeDasharray={i === 4 ? '3 2' : undefined} />
+              {[0, 1].map((k) => (
+                <rect key={k} x={43 + i * 52 + k * 15} y="44" width="11" height="11" fill={i === 4 ? 'none' : softStone} stroke={i === 4 ? muted : ink} strokeWidth="1.3" />
+              ))}
+            </g>
+          ))}
+          <text x="264" y="70" textAnchor="middle" fill={muted} fontSize="9">Away: fine</text>
+          <rect x="44" y="82" width="232" height="14" rx="7" stroke={ink} strokeWidth="1.5" />
+          <rect x="46" y="84" width="176" height="10" rx="5" fill={crimson} />
+          <line x1="206" y1="78" x2="206" y2="100" stroke={ink} strokeWidth="1.6" />
+          <text x="206" y="113" textAnchor="middle" fill={ink} fontSize="10">Goal reached at 70%</text>
+        </>
+      )}
+
+      {id === 30 && (
+        <>
+          {/* The Name Above You */}
+          {[{ y: 26, n: 'Ana 4,210', c: muted }, { y: 54, n: 'Leo 3,900', c: crimson }, { y: 96, n: 'You 3,350', c: muted }].map((r) => (
+            <g key={r.n}>
+              <line x1="36" y1={r.y} x2="284" y2={r.y} stroke={r.c} strokeWidth="1.5" strokeDasharray="5 4" />
+              <text x="284" y={r.y - 5} textAnchor="end" fill={r.c} fontSize="10">{r.n}</text>
+            </g>
+          ))}
+          <rect x="86" y="82" width="44" height="6" rx="3" fill={softStone} stroke={ink} strokeWidth="1.3" />
+          <circle cx="108" cy="72" r="8" fill={crimson} />
+          <path d="M118 62 Q 138 26 158 44" stroke={crimson} strokeWidth="1.6" strokeDasharray="4 3" />
+          <polygon points="163,50 153,46 161,40" fill={crimson} />
+        </>
+      )}
+
+      {id === 31 && (
+        <>
+          {/* A Pet That Needs You */}
+          <path d="M50 92 V62 Q 50 36 82 36 Q 114 36 114 62 V92 Z" fill={ink} />
+          <polygon points="52,52 52,24 70,38" fill={ink} />
+          <polygon points="112,52 112,24 94,38" fill={ink} />
+          <path d="M66 62 q5 -5 10 0 M88 62 q5 -5 10 0" stroke="#FFFFFF" strokeWidth="1.8" />
+          {[{ l: 'Food', w: 30 }, { l: 'Sleep', w: 74 }, { l: 'Fun', w: 56 }, { l: 'Wash', w: 88 }].map((r, i) => (
+            <g key={r.l}>
+              <text x="174" y={38 + i * 19} textAnchor="end" fill={i === 0 ? crimson : ink} fontSize="10">{r.l}</text>
+              <rect x="182" y={29 + i * 19} width="104" height="10" rx="5" stroke={i === 0 ? crimson : ink} strokeWidth="1.3" />
+              <rect x="183.5" y={30.5 + i * 19} width={r.w} height="7" rx="3.5" fill={i === 0 ? crimson : muted} />
+            </g>
+          ))}
+          <text x="82" y="110" textAnchor="middle" fill={muted} fontSize="10">Sleepy at worst</text>
+        </>
+      )}
     </svg>
   );
 }

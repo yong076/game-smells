@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Download, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import type { Lang } from '../types';
-import { catalog } from '../data/mechanics';
+import { catalog, MECHANIC_COUNT } from '../data/mechanics';
 import { InteractiveLab } from './InteractiveLabs';
 
 interface HeroProps {
@@ -9,7 +9,7 @@ interface HeroProps {
   onSelectMechanic: (id: number) => void;
 }
 
-const FEATURED_IDS = [2, 4, 6, 20];
+const FEATURED_IDS = [2, 4, 6, 20, 24];
 
 export function Hero({ lang, onSelectMechanic }: HeroProps) {
   const [featuredId, setFeaturedId] = useState<number>(2);
@@ -31,12 +31,12 @@ export function Hero({ lang, onSelectMechanic }: HeroProps) {
           <h1 className="font-serif-editorial text-4xl sm:text-5xl font-medium leading-[1.12] tracking-tight text-[#1C1917]">
             {lang === 'ko' ? (
               <>
-                재미있는 게임의 20가지 원리와,
+                재미있는 게임의 {MECHANIC_COUNT}가지 원리와,
                 <span className="text-[#B91C1C]"> 재미를 망치는 게임 냄새</span>
               </>
             ) : (
               <>
-                20 mechanics that make games fun, and the
+                {MECHANIC_COUNT} mechanics that make games fun, and the
                 <span className="text-[#B91C1C]"> Game Smells</span> that break them
               </>
             )}
@@ -44,7 +44,7 @@ export function Hero({ lang, onSelectMechanic }: HeroProps) {
 
           <p className="text-base text-[#57534E] leading-relaxed max-w-xl">
             {lang === 'ko'
-              ? "20가지 패턴을 브라우저에서 직접 해 보세요. '게임 냄새'로 바꾸면 같은 규칙이 왜 재미없어지는지 바로 알 수 있습니다. Claude Code·Codex·Antigravity·Cursor용 스킬과 코드 감사 CLI까지 한 번에 설치할 수 있습니다."
+              ? `${MECHANIC_COUNT}가지 패턴을 브라우저에서 직접 해 보세요. '게임 냄새'로 바꾸면 같은 규칙이 왜 재미없어지는지 바로 알 수 있습니다. Claude Code·Codex·Antigravity·Cursor용 스킬과 코드 감사 CLI까지 한 번에 설치할 수 있습니다.`
               : 'Play every mechanic live in the browser and toggle its Game Smell to feel why broken tuning fails. Install the full SKILL.md and static codebase auditor in Claude Code, Codex, Antigravity, and Cursor.'}
           </p>
 
@@ -60,18 +60,18 @@ export function Hero({ lang, onSelectMechanic }: HeroProps) {
               href="#catalog"
               className="h-11 px-5 rounded-lg border border-[#1C1917]/20 bg-white text-[#1C1917] text-sm font-medium hover:bg-[#F3EFE7] inline-flex items-center gap-2 transition-colors"
             >
-              {lang === 'ko' ? '20대 패턴 도감 보기' : 'Browse 20 patterns'}
+              {lang === 'ko' ? `패턴 ${MECHANIC_COUNT}가지 둘러보기` : `Browse ${MECHANIC_COUNT} patterns`}
               <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
             </a>
           </div>
 
           <div className="grid grid-cols-3 gap-4 pt-4 border-t border-[#1C1917]/10 max-w-md">
             <div>
-              <div className="font-serif-editorial text-2xl font-medium tabular-nums text-[#1C1917]">20</div>
+              <div className="font-serif-editorial text-2xl font-medium tabular-nums text-[#1C1917]">{MECHANIC_COUNT}</div>
               <div className="text-xs text-[#78716C] mt-0.5">{lang === 'ko' ? '인터랙티브 실습 랩' : 'Playable labs'}</div>
             </div>
             <div>
-              <div className="font-serif-editorial text-2xl font-medium tabular-nums text-[#1C1917]">60</div>
+              <div className="font-serif-editorial text-2xl font-medium tabular-nums text-[#1C1917]">{MECHANIC_COUNT * 3}</div>
               <div className="text-xs text-[#78716C] mt-0.5">{lang === 'ko' ? '엔진별 코드 레시피' : 'Engine recipes'}</div>
             </div>
             <div>
@@ -87,7 +87,7 @@ export function Hero({ lang, onSelectMechanic }: HeroProps) {
             {/* Academic double-rule header */}
             <div className="px-5 py-3.5 bg-[#F3EFE7] border-b border-[#1C1917]/10 flex items-center justify-between gap-2">
               <div className="text-xs font-mono-code text-[#57534E]">
-                {lang === 'ko' ? `실습 벤치 · Figure ${current.id} of 20` : `Live bench · Figure ${current.id} of 20`}
+                {lang === 'ko' ? `실습 벤치 · Figure ${current.id} of ${MECHANIC_COUNT}` : `Live bench · Figure ${current.id} of ${MECHANIC_COUNT}`}
               </div>
               <div className="inline-flex rounded-md border border-[#1C1917]/15 bg-white p-0.5 text-xs shrink-0">
                 <button
